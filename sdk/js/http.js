@@ -15,7 +15,7 @@ import { stripDart } from './darts.js';
  * @typedef {() => number} Random           // default: Math.random
  */
 
-export const SDK_VERSION = '0.2.0';
+export const SDK_VERSION = '0.2.1';
 export const RETRY_DEFAULTS = { giveUpMs: 30000, attemptTimeoutMs: 15000, backoffBaseMs: 250, backoffMaxMs: 4000, jitter: 0.2 };
 
 /** The messages of the client-side codes (`errors.clientCodes` of the API data). */

@@ -1,6 +1,16 @@
 # Changelog
 
-## First public version
+## 29 December 2026
+
+Only additions; the Scorer Protocol is unchanged, and so is what the test kit asks of a scorer.
+
+- **Match API v0.2**: league matches over an even number of legs (`max_legs`), which can end in a draw, and a round limit
+  for a leg (`round_limit`, with `by` and `by_limit`). Section 17 of the specification lists them. Corrected: section 15
+  said that the result `draw` is not used.
+- **Test kit 0.4.1**: the new members in its data of the Match API. The checks are the same.
+- **SDK 0.2.1**: the new members in the types and in `matchReducer`, and `retry` as an option of one call.
+
+## 28 December 2026, first public version
 
 - **Scorer protocol, draft v0.5** (wire version 2, path `/anydart`, DNS-SD `_anydart._tcp`). v0.5 adds, all optional
   and backwards compatible: formalized `inputs` (`button`), `outputs` (`highlight` with per-target `#RRGGBB` colours,

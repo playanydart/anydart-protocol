@@ -28,7 +28,7 @@ import { checkLog as checkMatchClientLog } from './lib/match-client/checker.mjs'
 import { FATAL_CODE_FOR_MODE, printMatchClientReport, startMatchClientScenario } from './lib/match-client/scenarios.mjs';
 import { BEHAVIOUR, LEVELS, MESSAGES, QUALITIES, SPEC_VERSION } from './lib/rules.mjs';
 
-export const KIT_VERSION = '0.4.0';
+export const KIT_VERSION = '0.4.1';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // ---- a connection the kit holds -------------------------------------------------------------------------------------

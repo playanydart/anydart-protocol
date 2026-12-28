@@ -1,6 +1,6 @@
 {
   "name": "anydart-conform",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "The AnyDart Protocol test kit: checks scorers and hosts against the spec and writes a report",
   "license": "Apache-2.0",
   "type": "module",

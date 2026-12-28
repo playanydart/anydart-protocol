@@ -484,7 +484,13 @@ const ROWS = {
     if (lacks(d, ['winner']) || !Number.isInteger(d.visit_no)) return null;
     const li = m.legs.findIndex((l) => l.leg_no === d.leg_no);
     if (li < 0) return null;
-    return withMatch(v, m, { legs: replaceAt(m.legs, li, { ...m.legs[li], winner: d.winner, last_visit_no: d.visit_no }) });
+    const updated = {
+      ...m.legs[li],
+      winner: d.winner,
+      last_visit_no: d.visit_no,
+      ...(d.by !== undefined ? { by_limit: true, by: d.by } : {}),
+    };
+    return withMatch(v, m, { legs: replaceAt(m.legs, li, updated) });
   },
 
   set_won(v) {
@@ -573,7 +579,11 @@ const ROWS = {
         // The leg's end was withdrawn: the view goes back to that leg.
         const legs = m.legs
           .filter((l) => l.leg_no <= held.leg_no)
-          .map((l) => (l.leg_no === held.leg_no ? { ...l, winner: null, last_visit_no: null } : l));
+          .map((l) => {
+            if (l.leg_no !== held.leg_no) return l;
+            const { by_limit: _bl, by: _by, ...rest } = /** @type {any} */ (l);
+            return { ...rest, winner: null, last_visit_no: null };
+          });
         return {
           ...v,
           held: null,

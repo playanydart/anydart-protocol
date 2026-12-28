@@ -170,7 +170,16 @@ export const events = [
     type: 'leg_won',
     stream: 'match',
     durable: true,
-    data: out({ leg_no: positive(), set_no: positive(), winner: nullable(ref('SeatId')), visit_no: positive() }),
+    data: out(
+      {
+        leg_no: positive(),
+        set_no: positive(),
+        winner: nullable(ref('SeatId')),
+        visit_no: positive(),
+        by: { type: 'string', enum: ['round_limit', 'coin'] },
+      },
+      ['leg_no', 'set_no', 'winner', 'visit_no'],
+    ),
     when: 'now',
     summary: "In the transaction that closes the leg's last visit (or applies an amend), never on the dart",
   }),
@@ -256,6 +265,7 @@ export const events = [
     ),
     when: 'now',
     summary: 'In the transaction that ends the match: the close of the last visit, an amend that ends it, a '
+      + 'draw after the last leg of an even-leg league match, a '
       + 'resign, a claim, a forfeit by the hub (a ready or turn clock of a timed match), an abort, or the 12-hour '
       + 'expiry job. The stats rows and, with ratings, the rating job are produced in that transaction',
   }),

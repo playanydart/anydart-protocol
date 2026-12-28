@@ -67,7 +67,7 @@ export const SETS = Object.freeze({
   league_member_status: set('requested', 'held', 'waitlisted', 'active', 'declined', 'withdrawn', 'removed'),
   league_member_via: set('created', 'open', 'request', 'key', 'invite', 'waitlist'),
   manager_power: set('members', 'schedule', 'results', 'disputes', 'notices'),
-  removal_reason: set('no_shows', 'conduct', 'rig_rules', 'inactive', 'other'),
+  removal_reason: set('no_shows', 'conduct', 'rig_rules', 'inactive', 'other', 'missed_matches'),
   review_revoked_reason: set('collusion', 'inactive', 'other'),
   league_invite_status: set('open', 'accepted', 'declined', 'expired', 'cancelled'),
   rig_kind: set('camera_fixed', 'camera_phone', 'electronic_board', 'manual'),
@@ -77,7 +77,7 @@ export const SETS = Object.freeze({
   agreed_by: set('players', 'fallback', 'manager'),
   ruling_reason: set('window_closed', 'expired'),
   league_result_kind: set('played', 'forfeit', 'double_forfeit', 'void'),
-  league_hub_result: set('legs', 'resign', 'claim', 'forfeit'),
+  league_hub_result: set('legs', 'resign', 'claim', 'forfeit', 'draw'),
   league_result_source: set('hub', 'forfeit_claim', 'ruling', 'default', 'review', 'dispute', 'withdrawal', 'block'),
   void_reason: set('conflict', 'withdrawal', 'hub_failure', 'both_tried', 'ruling'),
   fixture_event_kind: set(
@@ -103,7 +103,19 @@ export const SETS = Object.freeze({
     'ownership_offered', 'owner_absent', 'setting_changed',
     'tournament_starting', 'tournament_cancelled', 'tournament_match_ready', 'tournament_forfeit',
     'tournament_bye', 'tournament_result',
+    'player_reported', 'missed_match_warning', 'time_missing',
   ),
+  // season awards
+  league_award: set(
+    'best_average', 'best_checkout', 'best_leg', 'champagne_breakfast', 'bed_and_breakfast',
+    'double_double_out', 'double_1_finishes', 'bull_finishes', 'hat_trick', 'mixed_hat_trick',
+    'most_180s', 'high_out', 'most_tons', 'white_horse', 'round_of_nine', 'most_improved',
+    'three_in_a_bed', 'shanghai', 'giant_killer', 'never_missed', 'bust_king',
+  ),
+  // league reports
+  league_report_reason: set('no_show', 'late', 'slow_play', 'wrong_scores', 'rig', 'conduct', 'other'),
+  league_report_status: set('open', 'closed'),
+  league_report_outcome: set('nothing', 'spoken', 'action_taken'),
   // tournaments
   tournament_kind: set('auto'),
   tournament_status: set('registration', 'running', 'finished', 'cancelled'),
@@ -299,6 +311,7 @@ const rulesFormat = () => ({
   properties: {
     sets_to_win: { type: 'integer', minimum: 1, maximum: 7, default: 1 },
     legs_to_win: { type: 'integer', minimum: 1, maximum: 11, default: 1 },
+    max_legs: { type: 'integer', minimum: 2, maximum: 20, multipleOf: 2 },
   },
 });
 const RULES_DESCRIPTION = 'With N seats, (N x (legs_to_win - 1) + 1) x (N x (sets_to_win - 1) + 1) must be at most 35; with 2 seats, (2 x legs_to_win - 1) x (2 x sets_to_win - 1).';
@@ -329,6 +342,7 @@ export const RULES_SCHEMAS = {
       format: rulesFormat(),
       throw_order: throwOrder(),
       visit_seconds: visitSeconds(),
+      round_limit: { type: 'integer', minimum: 10, maximum: 50 },
     },
   },
   cricket: {
@@ -345,6 +359,7 @@ export const RULES_SCHEMAS = {
       format: rulesFormat(),
       throw_order: throwOrder(),
       visit_seconds: visitSeconds(),
+      round_limit: { type: 'integer', minimum: 10, maximum: 50 },
     },
   },
   gotcha: {
@@ -490,8 +505,8 @@ function inputOf(schema) {
  *  @param {object} input @param {{ prepared?: boolean }} [opts] */
 function completeOf(input, opts) {
   const copy = /** @type {any} */ (structuredClone(input));
-  copy.required = Object.keys(copy.properties);
-  copy.properties.format.required = Object.keys(copy.properties.format.properties);
+  copy.required = Object.keys(copy.properties).filter((k) => k !== 'round_limit');
+  copy.properties.format.required = Object.keys(copy.properties.format.properties).filter((k) => k !== 'max_legs');
   if (opts?.prepared === true) copy.properties.prepared = ref('Prepared');
   return copy;
 }
@@ -689,6 +704,7 @@ export const objects = {
   RigId: typeId('rig'),
   FixtureId: typeId('fx'),
   DisputeId: typeId('dsp'),
+  LeagueReportId: typeId('lrp'),
   NoticeId: typeId('nt'),
   TournamentId: typeId('tn'),
   TournamentNodeId: typeId('tm'),
@@ -1053,14 +1069,19 @@ export const objects = {
   OpenMatchState: out({ places_taken: between(1, 8), seats: between(2, 8) }),
   MatchRef: out({ id: ref('MatchId'), code: ref('MatchCode') }),
   MatchSummary: out(matchSummaryProperties(), [...MATCH_SUMMARY_REQUIRED]),
-  LegLine: out({
-    leg_no: positive(),
-    set_no: positive(),
-    starter: ref('SeatId'),
-    winner: nullable(ref('SeatId')),
-    first_visit_no: integer(),
-    last_visit_no: nullable(integer()),
-  }),
+  LegLine: out(
+    {
+      leg_no: positive(),
+      set_no: positive(),
+      starter: ref('SeatId'),
+      winner: nullable(ref('SeatId')),
+      first_visit_no: integer(),
+      last_visit_no: nullable(integer()),
+      by_limit: boolean(),
+      by: { type: 'string', enum: ['round_limit', 'coin'] },
+    },
+    ['leg_no', 'set_no', 'starter', 'winner', 'first_visit_no', 'last_visit_no'],
+  ),
   // The data of amend_requested; one of `darts` and `total` is present.
   PendingAmend: out(
     {

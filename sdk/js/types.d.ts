@@ -56,6 +56,7 @@ export type LeagueInviteId = string;
 export type RigId = string;
 export type FixtureId = string;
 export type DisputeId = string;
+export type LeagueReportId = string;
 export type NoticeId = string;
 export type TournamentId = string;
 export type TournamentNodeId = string;
@@ -129,9 +130,11 @@ export type RulesX01Input = {
   format?: {
     sets_to_win?: number;
     legs_to_win?: number;
+    max_legs?: number;
   };
   throw_order?: "random" | "challenger" | "opponent" | "creator" | "bull_up";
   visit_seconds?: null | number;
+  round_limit?: number;
 };
 /** With N seats, (N x (legs_to_win - 1) + 1) x (N x (sets_to_win - 1) + 1) must be at most 35; with 2 seats, (2 x legs_to_win - 1) x (2 x sets_to_win - 1). */
 export type RulesCricketInput = {
@@ -141,9 +144,11 @@ export type RulesCricketInput = {
   format?: {
     sets_to_win?: number;
     legs_to_win?: number;
+    max_legs?: number;
   };
   throw_order?: "random" | "challenger" | "opponent" | "creator" | "bull_up";
   visit_seconds?: null | number;
+  round_limit?: number;
 };
 /** With N seats, (N x (legs_to_win - 1) + 1) x (N x (sets_to_win - 1) + 1) must be at most 35; with 2 seats, (2 x legs_to_win - 1) x (2 x sets_to_win - 1). */
 export type RulesGotchaInput = {
@@ -155,6 +160,7 @@ export type RulesGotchaInput = {
   format?: {
     sets_to_win?: number;
     legs_to_win?: number;
+    max_legs?: number;
   };
   throw_order?: "random" | "creator";
   visit_seconds?: null | number;
@@ -167,6 +173,7 @@ export type RulesAllFivesInput = {
   format?: {
     sets_to_win?: number;
     legs_to_win?: number;
+    max_legs?: number;
   };
   throw_order?: "random" | "creator";
   visit_seconds?: null | number;
@@ -181,6 +188,7 @@ export type RulesBullsAnd20sInput = {
   format?: {
     sets_to_win?: number;
     legs_to_win?: number;
+    max_legs?: number;
   };
   throw_order?: "random" | "creator";
   visit_seconds?: null | number;
@@ -193,6 +201,7 @@ export type RulesCricketTacticsInput = {
   format?: {
     sets_to_win?: number;
     legs_to_win?: number;
+    max_legs?: number;
   };
   throw_order?: "random" | "creator";
   visit_seconds?: null | number;
@@ -205,6 +214,7 @@ export type RulesWildCardCricketInput = {
   format?: {
     sets_to_win?: number;
     legs_to_win?: number;
+    max_legs?: number;
   };
   throw_order?: "random" | "creator";
   visit_seconds?: null | number;
@@ -217,6 +227,7 @@ export type RulesBaseballInput = {
   format?: {
     sets_to_win?: number;
     legs_to_win?: number;
+    max_legs?: number;
   };
   throw_order?: "random" | "creator";
   visit_seconds?: null | number;
@@ -228,6 +239,7 @@ export type RulesBermudaTriangleInput = {
   format?: {
     sets_to_win?: number;
     legs_to_win?: number;
+    max_legs?: number;
   };
   throw_order?: "random" | "creator";
   visit_seconds?: null | number;
@@ -239,6 +251,7 @@ export type RulesGoldenBullInput = {
   format?: {
     sets_to_win?: number;
     legs_to_win?: number;
+    max_legs?: number;
   };
   throw_order?: "random" | "creator";
   visit_seconds?: null | number;
@@ -253,9 +266,11 @@ export type RulesX01 = {
   format: {
     sets_to_win: number;
     legs_to_win: number;
+    max_legs?: number;
   };
   throw_order: "random" | "challenger" | "opponent" | "creator" | "bull_up";
   visit_seconds: null | number;
+  round_limit?: number;
 };
 /** With N seats, (N x (legs_to_win - 1) + 1) x (N x (sets_to_win - 1) + 1) must be at most 35; with 2 seats, (2 x legs_to_win - 1) x (2 x sets_to_win - 1). */
 export type RulesCricket = {
@@ -265,9 +280,11 @@ export type RulesCricket = {
   format: {
     sets_to_win: number;
     legs_to_win: number;
+    max_legs?: number;
   };
   throw_order: "random" | "challenger" | "opponent" | "creator" | "bull_up";
   visit_seconds: null | number;
+  round_limit?: number;
 };
 /** With N seats, (N x (legs_to_win - 1) + 1) x (N x (sets_to_win - 1) + 1) must be at most 35; with 2 seats, (2 x legs_to_win - 1) x (2 x sets_to_win - 1). */
 export type RulesGotcha = {
@@ -279,6 +296,7 @@ export type RulesGotcha = {
   format: {
     sets_to_win: number;
     legs_to_win: number;
+    max_legs?: number;
   };
   throw_order: "random" | "creator";
   visit_seconds: null | number;
@@ -291,6 +309,7 @@ export type RulesAllFives = {
   format: {
     sets_to_win: number;
     legs_to_win: number;
+    max_legs?: number;
   };
   throw_order: "random" | "creator";
   visit_seconds: null | number;
@@ -305,6 +324,7 @@ export type RulesBullsAnd20s = {
   format: {
     sets_to_win: number;
     legs_to_win: number;
+    max_legs?: number;
   };
   throw_order: "random" | "creator";
   visit_seconds: null | number;
@@ -317,6 +337,7 @@ export type RulesCricketTactics = {
   format: {
     sets_to_win: number;
     legs_to_win: number;
+    max_legs?: number;
   };
   throw_order: "random" | "creator";
   visit_seconds: null | number;
@@ -329,6 +350,7 @@ export type RulesWildCardCricket = {
   format: {
     sets_to_win: number;
     legs_to_win: number;
+    max_legs?: number;
   };
   throw_order: "random" | "creator";
   visit_seconds: null | number;
@@ -342,6 +364,7 @@ export type RulesBaseball = {
   format: {
     sets_to_win: number;
     legs_to_win: number;
+    max_legs?: number;
   };
   throw_order: "random" | "creator";
   visit_seconds: null | number;
@@ -353,6 +376,7 @@ export type RulesBermudaTriangle = {
   format: {
     sets_to_win: number;
     legs_to_win: number;
+    max_legs?: number;
   };
   throw_order: "random" | "creator";
   visit_seconds: null | number;
@@ -365,6 +389,7 @@ export type RulesGoldenBull = {
   format: {
     sets_to_win: number;
     legs_to_win: number;
+    max_legs?: number;
   };
   throw_order: "random" | "creator";
   visit_seconds: null | number;
@@ -754,6 +779,8 @@ export type LegLine = {
   winner: SeatId | null;
   first_visit_no: number;
   last_visit_no: number | null;
+  by_limit?: boolean;
+  by?: "round_limit" | "coin";
   [key: string]: unknown;
 };
 export type PendingAmend = {
@@ -976,7 +1003,7 @@ export type FixtureSummary = {
 };
 export type Notice = {
   id: NoticeId;
-  kind: "league_invite" | "join_request" | "join_decided" | "waitlist_moved" | "league_started" | "league_cancelled" | "round_open" | "offer_received" | "time_agreed" | "fallback_set" | "opponent_status" | "checkin_open" | "opponent_checked_in" | "forfeit_recorded" | "result_recorded" | "result_changed" | "dispute_raised" | "review_requested" | "dispute_ruled" | "appeal_ruled" | "removed" | "staff_changed" | "announcement" | "ownership_offered" | "owner_absent" | "setting_changed" | "tournament_starting" | "tournament_cancelled" | "tournament_match_ready" | "tournament_forfeit" | "tournament_bye" | "tournament_result";
+  kind: "league_invite" | "join_request" | "join_decided" | "waitlist_moved" | "league_started" | "league_cancelled" | "round_open" | "offer_received" | "time_agreed" | "fallback_set" | "opponent_status" | "checkin_open" | "opponent_checked_in" | "forfeit_recorded" | "result_recorded" | "result_changed" | "dispute_raised" | "review_requested" | "dispute_ruled" | "appeal_ruled" | "removed" | "staff_changed" | "announcement" | "ownership_offered" | "owner_absent" | "setting_changed" | "tournament_starting" | "tournament_cancelled" | "tournament_match_ready" | "tournament_forfeit" | "tournament_bye" | "tournament_result" | "player_reported" | "missed_match_warning" | "time_missing";
   league: LeagueSummaryRef | null;
   fixture: FixtureId | null;
   dispute: DisputeId | null;
@@ -2103,6 +2130,7 @@ export type EventLegWon = {
     set_no: number;
     winner: SeatId | null;
     visit_no: number;
+    by?: "round_limit" | "coin";
     [key: string]: unknown;
   };
   [key: string]: unknown;

@@ -96,6 +96,10 @@
       "type": "string",
       "pattern": "^dsp_[0-7][0-9a-hjkmnp-tv-z]{25}$"
     },
+    "LeagueReportId": {
+      "type": "string",
+      "pattern": "^lrp_[0-7][0-9a-hjkmnp-tv-z]{25}$"
+    },
     "NoticeId": {
       "type": "string",
       "pattern": "^nt_[0-7][0-9a-hjkmnp-tv-z]{25}$"
@@ -454,6 +458,12 @@
               "minimum": 1,
               "maximum": 11,
               "default": 1
+            },
+            "max_legs": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 20,
+              "multipleOf": 2
             }
           }
         },
@@ -480,6 +490,11 @@
             }
           ],
           "default": null
+        },
+        "round_limit": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 50
         }
       }
     },
@@ -526,6 +541,12 @@
               "minimum": 1,
               "maximum": 11,
               "default": 1
+            },
+            "max_legs": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 20,
+              "multipleOf": 2
             }
           }
         },
@@ -552,6 +573,11 @@
             }
           ],
           "default": null
+        },
+        "round_limit": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 50
         }
       }
     },
@@ -615,6 +641,12 @@
               "minimum": 1,
               "maximum": 11,
               "default": 1
+            },
+            "max_legs": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 20,
+              "multipleOf": 2
             }
           }
         },
@@ -690,6 +722,12 @@
               "minimum": 1,
               "maximum": 11,
               "default": 1
+            },
+            "max_legs": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 20,
+              "multipleOf": 2
             }
           }
         },
@@ -770,6 +808,12 @@
               "minimum": 1,
               "maximum": 11,
               "default": 1
+            },
+            "max_legs": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 20,
+              "multipleOf": 2
             }
           }
         },
@@ -839,6 +883,12 @@
               "minimum": 1,
               "maximum": 11,
               "default": 1
+            },
+            "max_legs": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 20,
+              "multipleOf": 2
             }
           }
         },
@@ -908,6 +958,12 @@
               "minimum": 1,
               "maximum": 11,
               "default": 1
+            },
+            "max_legs": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 20,
+              "multipleOf": 2
             }
           }
         },
@@ -977,6 +1033,12 @@
               "minimum": 1,
               "maximum": 11,
               "default": 1
+            },
+            "max_legs": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 20,
+              "multipleOf": 2
             }
           }
         },
@@ -1034,6 +1096,12 @@
               "minimum": 1,
               "maximum": 11,
               "default": 1
+            },
+            "max_legs": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 20,
+              "multipleOf": 2
             }
           }
         },
@@ -1091,6 +1159,12 @@
               "minimum": 1,
               "maximum": 11,
               "default": 1
+            },
+            "max_legs": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 20,
+              "multipleOf": 2
             }
           }
         },
@@ -1188,6 +1262,12 @@
               "minimum": 1,
               "maximum": 11,
               "default": 1
+            },
+            "max_legs": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 20,
+              "multipleOf": 2
             }
           },
           "required": [
@@ -1218,6 +1298,11 @@
             }
           ],
           "default": null
+        },
+        "round_limit": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 50
         }
       }
     },
@@ -1269,6 +1354,12 @@
               "minimum": 1,
               "maximum": 11,
               "default": 1
+            },
+            "max_legs": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 20,
+              "multipleOf": 2
             }
           },
           "required": [
@@ -1299,6 +1390,11 @@
             }
           ],
           "default": null
+        },
+        "round_limit": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 50
         }
       }
     },
@@ -1369,6 +1465,12 @@
               "minimum": 1,
               "maximum": 11,
               "default": 1
+            },
+            "max_legs": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 20,
+              "multipleOf": 2
             }
           },
           "required": [
@@ -1453,6 +1555,12 @@
               "minimum": 1,
               "maximum": 11,
               "default": 1
+            },
+            "max_legs": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 20,
+              "multipleOf": 2
             }
           },
           "required": [
@@ -1544,6 +1652,12 @@
               "minimum": 1,
               "maximum": 11,
               "default": 1
+            },
+            "max_legs": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 20,
+              "multipleOf": 2
             }
           },
           "required": [
@@ -1622,6 +1736,12 @@
               "minimum": 1,
               "maximum": 11,
               "default": 1
+            },
+            "max_legs": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 20,
+              "multipleOf": 2
             }
           },
           "required": [
@@ -1700,6 +1820,12 @@
               "minimum": 1,
               "maximum": 11,
               "default": 1
+            },
+            "max_legs": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 20,
+              "multipleOf": 2
             }
           },
           "required": [
@@ -1781,6 +1907,12 @@
               "minimum": 1,
               "maximum": 11,
               "default": 1
+            },
+            "max_legs": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 20,
+              "multipleOf": 2
             }
           },
           "required": [
@@ -1846,6 +1978,12 @@
               "minimum": 1,
               "maximum": 11,
               "default": 1
+            },
+            "max_legs": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 20,
+              "multipleOf": 2
             }
           },
           "required": [
@@ -1914,6 +2052,12 @@
               "minimum": 1,
               "maximum": 11,
               "default": 1
+            },
+            "max_legs": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 20,
+              "multipleOf": 2
             }
           },
           "required": [
@@ -3870,6 +4014,16 @@
               "type": "null"
             }
           ]
+        },
+        "by_limit": {
+          "type": "boolean"
+        },
+        "by": {
+          "type": "string",
+          "enum": [
+            "round_limit",
+            "coin"
+          ]
         }
       }
     },
@@ -5036,7 +5190,10 @@
             "tournament_match_ready",
             "tournament_forfeit",
             "tournament_bye",
-            "tournament_result"
+            "tournament_result",
+            "player_reported",
+            "missed_match_warning",
+            "time_missing"
           ]
         },
         "league": {
@@ -10187,6 +10344,13 @@
             "visit_no": {
               "type": "integer",
               "minimum": 1
+            },
+            "by": {
+              "type": "string",
+              "enum": [
+                "round_limit",
+                "coin"
+              ]
             }
           }
         }

@@ -36,7 +36,7 @@ import { initialView, matchReducer } from './reducer.js';
  *   retry?: boolean           // default true
  * }} RequestOptions
  * @typedef {{ status: number, body: any, headers: Headers }} RequestResult
- * @typedef {{ idempotencyKey?: string | false, signal?: AbortSignal }} CallOptions   the options of one generated call
+ * @typedef {{ idempotencyKey?: string | false, signal?: AbortSignal, retry?: boolean }} CallOptions   the options of one generated call
  * @typedef {Omit<StreamOptions, 'url' | 'headers' | 'credentials' | 'fetch' | 'timers' | 'random'>
  *   & { query?: object }} ClientStreamOptions
  * @typedef {{
@@ -243,6 +243,7 @@ export function createClient(options) {
           body: body === undefined && entry.body ? {} : body,
           idempotencyKey: opts.idempotencyKey,
           signal: opts.signal,
+          retry: opts.retry,
           produces: entry.produces === 'binary' ? 'binary' : 'json',
         })
         .then((result) => result.body);

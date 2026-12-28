@@ -300,6 +300,9 @@ const limits = Object.freeze({
   open_match_invites: Object.freeze({
     meaning: 'Invited handles on open matches per account per hour, every handle counted.', when: 'later',
   }),
+  league_reports: Object.freeze({
+    meaning: 'Reports to league staff sent by one account per league per day.', when: 'later',
+  }),
 });
 
 /** @type {{ codes: Record<string, CodeEntry>, reasons: Record<string, ReasonEntry>,

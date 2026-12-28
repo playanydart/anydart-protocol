@@ -668,7 +668,7 @@ section says what each one is for.
 |---|---|
 | `UserRef` | A player wherever one is shown: `{ id, handle, display_name }`, or `{ id, deleted: true }` for a deleted player and for one hidden from the viewer (show "Deleted player") |
 | `Profile` | `GET user/{handle}`: `{ id, handle, display_name, board_format_default, games_played, ratings, edits }` |
-| `Rules` | The complete rules object of a match: `game` (`x01`, `cricket`, `gotcha`, `all-fives`, `bulls-and-20s`, `cricket-tactics`, `wild-card-cricket`, `baseball`, `bermuda-triangle` or `golden-bull`) with that game's options (X01: `start`, `in`, `out`, `bull`; Cricket: `scoring`, `close`; Gotcha: `target`, `out_mode`, `penalty`, `bull`; All 5's: `target`, `bull`; Bulls and 20s: `unlock`, `target`, `exact`, `bust_penalty`; Cricket Tactics and Wild Card Cricket: `scoring`, `close`; Baseball: `outfield`, `homerun`; Bermuda Triangle: `double_bull`; Golden Bull: `bull_only`), `format` (`sets_to_win`, `legs_to_win`), `throw_order`, `visit_seconds`, and optional `prepared` on settled rules objects for games that prepare options at creation. A request may send a partial object; the hub fills the defaults of the catalogue. Clients never send game-module option names or `prepared` |
+| `Rules` | The complete rules object of a match: `game` (`x01`, `cricket`, `gotcha`, `all-fives`, `bulls-and-20s`, `cricket-tactics`, `wild-card-cricket`, `baseball`, `bermuda-triangle` or `golden-bull`) with that game's options (X01: `start`, `in`, `out`, `bull`; Cricket: `scoring`, `close`; Gotcha: `target`, `out_mode`, `penalty`, `bull`; All 5's: `target`, `bull`; Bulls and 20s: `unlock`, `target`, `exact`, `bust_penalty`; Cricket Tactics and Wild Card Cricket: `scoring`, `close`; Baseball: `outfield`, `homerun`; Bermuda Triangle: `double_bull`; Golden Bull: `bull_only`), `format` (`sets_to_win`, `legs_to_win` and, in some league matches, `max_legs`), `throw_order`, `visit_seconds`, in some league matches `round_limit` (section 11), and optional `prepared` on settled rules objects for games that prepare options at creation. A request may send a partial object; the hub fills the defaults of the catalogue. Clients never send game-module option names or `prepared` |
 | `Dart` | The dart a client sends: the scorer protocol's dart object. The hub keeps `id`, `cycle_id`, `n`, `rev`, `ts`, `state`, `score`, `position`, `polar`, `confidence`, `agreement`, `miss_kind`, `placed`, `source` and `corrected_from`; required are `id`, `state`, `score` and `source`. It drops the vendor member `x`, `evidence`, `analytics`, `views` and every unknown member |
 | `DartScore` | The scorer protocol's score object `{ segment, ring, multiplier, total, label }`; `total` MUST equal `segment` x `multiplier` |
 | `DartRecord` | A stored dart as streams and answers carry it: `{ dart, visit_no, order, counts, synthetic, source, corrected_from, input }`. `source` is `auto`, `entered` or `corrected` and is the value to show; `input` is `scorer`, `per_dart` or `quick_total`; `counts` is false for a dart after the visit's ending dart, beyond the turn size, or with state `rejected` |
@@ -682,7 +682,7 @@ section says what each one is for.
 | `Seat` | `{ seat, user, board_format, board_format_source, input, scorer, trust, ready, edits }`; `trust` is the seat's match trust, `auto` or `manual` |
 | `Score` | The neutral score: `{ game, family?, set_no, leg_no, up, seats, targets?, phase?, squares? }` with, per seat, sets and legs won and the family's fields (`x01-like`: remaining, opened, leg darts/points; `cricket-like`: points and marks per target; `linescore`: rounds, total, round, target; `points`: total, target, last_points; `lives`: number, lives, killer, out; `march`: step, next, points; `grid`: top-level `squares` with number, owner, marks). `family` is omitted for `x01` and `cricket`. Every client can draw a scoreboard from it |
 | `State` | The game module's compact state, for clients whose `rules_build` matches (section 8). May be `null` during play of a game with a secret prepared draw seed until the match finishes |
-| `Result` | `{ result, winner, by }`: `result` is `legs`, `resign`, `claim`, `forfeit`, `abort`, `expired` or `draw`; `by` is the seat whose call ended the match, `"hub"`, or `null`. `forfeit` is a hub ending with a winner (`by: "hub"`, `winner` set to the other seat); `draw` ends a single-leg tied match with `winner: null` and `by: "hub"` |
+| `Result` | `{ result, winner, by }`: `result` is `legs`, `resign`, `claim`, `forfeit`, `abort`, `expired` or `draw`; `by` is the seat whose call ended the match, `"hub"`, or `null`. `forfeit` is a hub ending with a winner (`by: "hub"`, `winner` set to the other seat); `draw` ends a single-leg tied match, or a league match over an even number of legs with equal legs, with `winner: null` and `by: "hub"` |
 | `MatchSummary` | `{ id, code, status, rules, rated, pool, board_types, visibility, seats, score, result, created_at, started_at, finished_at, rematch_of, timeouts?, play_kind?, tournament? }`; `status` is `starting`, `live`, `finished` or `needs_attention`; `timeouts` is `"claim"` or `"forfeit"` (absent reads as `"claim"`); `play_kind` is `"quick"`, `"tournament"`, `"open"` or `null` |
 | `MatchView` | The summary plus `{ rules_id, rules_version, home, first_seat, state, leg_no, set_no, turn, ready_deadline?, idle_deadline?, open_visit, visits, legs, boards, presence, pending_amend, sent_back, rematch, can_abort, viewer, board_view?, bull_up? }`. `visits` holds the visits of the current leg; `can_abort` says whether `POST match/{id}/abort` ("Leave match") is still allowed; `viewer` is `{ seat, is_input }`, the one member that depends on the caller |
 | `PendingAmend` | An amend waiting for the opponent: `{ amend_id, visit_no, by, darts or total, lapses_at }` |
@@ -818,6 +818,20 @@ to the opponent; it never decides a result.
 | The hub | No durable event for `limits.expire_hours` (default 12) hours | `expired`, no winner |
 | The hub | Not started in time, or more than `limits.events_per_match` (default 20000) events | `abort` with `by: "hub"`, after a `notice` |
 | Tied leg | A leg ends without a winner (`leg_won` with `winner: null`) | In a single-leg match that does not require a winner, the match ends as `draw` (`winner: null`, `by: "hub"`); otherwise the leg is replayed with the next starter |
+
+**Two options of league matches.** A hub accepts them only for the matches of a league; anywhere else the answer is
+`422 rules_invalid`, with the path `/format/max_legs` or `/round_limit`. Without them everything is as before.
+
+- **An even number of legs: `rules.format.max_legs`** (2 to 20, even, without sets; `legs_to_win` is then half of it
+  plus 1). The match ends when a seat has `legs_to_win` legs, or when `max_legs` legs are played. Equal legs are then a
+  draw: `match_finished` with `result: "draw"`, `winner: null` and `by: "hub"`.
+- **A round limit: `rules.round_limit`** (10 to 50). When both seats have thrown that many visits in a leg and nobody has
+  won it, the hub decides the leg. X01: the seat with fewer points left wins. Cricket: the seat with more points wins; with
+  level points, or with `scoring: "no_score"`, the seat with more marks. If they are still level, the hub draws a coin.
+  `leg_won` then has the member `by`: `round_limit` or `coin`. The leg in `match_full` has the same `by`, and
+  `by_limit: true`. An ordinary leg has neither.
+
+A client that does not know these members can ignore them: `winner`, `score` and `result` say all it needs.
 
 **Timed matches.** Once `capabilities.quick_match` is `true`, every new hub match is timed (`timeouts: "forfeit"`;
 matches created before that keep `timeouts: "claim"`). A timed match opens a ready window of `limits.ready_seconds`
@@ -996,14 +1010,14 @@ numbered; `notice` is durable for match-wide notices and ephemeral when it is me
 | `dart_removed` | yes | `{ dart, visit, score, state }` | A stored dart id left the open visit's list; `dart` is the record as it was |
 | `stray_dart` | yes | `{ dart, seat, visit_no } or { seat, visit_no, overflow }` | One event per stray dart (never scored; shown to the opponent as "threw while waiting"). The first 6 strays of a seat during one visit of the match are stored; further ones are only counted, and one summary event with `overflow: n` is stored when that visit closes |
 | `visit_closed` | yes | `{ visit, seat, leg_no, set_no, closed_by, score, state, trust, total? }` | The visit closed. `closed_by` is `takeout`, `manual` or `hub`. `trust` maps every seat to its match trust after the close, for example `{ "p1": "auto", "p2": "manual" }`. For a quick-total visit `total` is the entered quick-total object, equal to `visit.entered_total`, and clients show it instead of the synthetic darts. `score` and `state` are the committed ones |
-| `leg_won` | yes | `{ leg_no, set_no, winner, visit_no }` | In the transaction that closes the leg's last visit (or applies an amend), never on the dart |
+| `leg_won` | yes | `{ leg_no, set_no, winner, visit_no, by? }` | In the transaction that closes the leg's last visit (or applies an amend), never on the dart |
 | `set_won` | yes | `{ set_no, winner }` | In the same transaction, after `leg_won`; emitted only when the rules have `sets_to_win` above 1 |
 | `amend_requested` | yes | `{ amend_id, visit_no, by, darts?, total?, lapses_at }` | An amend needs the opponent's consent. `by` is the requesting seat. Play is not stopped |
 | `amend_resolved` | yes | `{ amend_id, outcome }` | The request was answered or withdrawn, or it lapsed (after 120 s, when its leg ended, or when the match finished) |
 | `visit_sent_back` | yes | `{ send_back_id, visit_no, seat, by, lapses_at }` | The other seat sent the thrower's (`seat`) visit back to be fixed. Play is not stopped; the hub does not reopen the visit |
 | `send_back_resolved` | yes | `{ send_back_id, outcome }` | The thrower fixed the visit (then `visit_amended` follows) or kept it, the sender withdrew, or it lapsed (as an amend request) |
 | `visit_amended` | yes | `{ visit_no, by, amend_id, send_back_id, darts, visits, score, state, trust }` | An amend was applied (at once, on accept with `amend_id`, or after a send back with `send_back_id`). `darts` is the amended visit's new list; `visits` holds it and every later visit (`void` if impossible), which clients replace. `trust` is every seat's match trust after the amend. Followed, if changed, by `leg_won`, `set_won`, `match_finished`, or `leg_started` and `turn` |
-| `match_finished` | yes | `{ result, winner, by, score, match, placings? }` | In the transaction that ends the match: the close of the last visit, an amend that ends it, a resign, a claim, a forfeit by the hub (a ready or turn clock of a timed match), an abort, or the 12-hour expiry job. The stats rows and, with ratings, the rating job are produced in that transaction |
+| `match_finished` | yes | `{ result, winner, by, score, match, placings? }` | In the transaction that ends the match: the close of the last visit, an amend that ends it, a draw after the last leg of an even-leg league match, a resign, a claim, a forfeit by the hub (a ready or turn clock of a timed match), an abort, or the 12-hour expiry job. The stats rows and, with ratings, the rating job are produced in that transaction |
 | `rematch_offered` | yes | `{ by, expires_at? }` | A player offered a rematch; `expires_at` is when the offer expires (`rematch_offer_seconds`, capped at the match rematch window) |
 | `rematch_expired` | yes | `{ by }` | The open rematch offer expired without being accepted; either player may offer again while the rematch window stays open |
 | `rematch_accepted` | yes | `{ match }` | The other player accepted; the new match exists in status `starting` |
@@ -1045,7 +1059,7 @@ ended because another match became live). Clients MUST treat an unknown reason a
 | Event | `data` | Sent when |
 |---|---|---|
 | `match_started` | `{ first_seat, match }` | Every seat is ready; the status becomes `live` |
-| `match_finished` | `{ result, winner, by, score, match, placings? }` | In the transaction that ends the match: the close of the last visit, an amend that ends it, a resign, a claim, a forfeit by the hub (a ready or turn clock of a timed match), an abort, or the 12-hour expiry job. The stats rows and, with ratings, the rating job are produced in that transaction |
+| `match_finished` | `{ result, winner, by, score, match, placings? }` | In the transaction that ends the match: the close of the last visit, an amend that ends it, a draw after the last leg of an even-leg league match, a resign, a claim, a forfeit by the hub (a ready or turn clock of a timed match), an abort, or the 12-hour expiry job. The stats rows and, with ratings, the rating job are produced in that transaction |
 | `notice` | `{ code, message, details?, challenge?, request?, tournament?, node?, match?, ready_due_at? }` | Codes in section 6 |
 | `going_away` | `{ reason, reconnect }` | The hub is about to end this stream. `reconnect` is `true` only for `restart` |
 | `hello` | `{ user, build, rules_build, server_time, challenges, matches, friends?, friend_requests?, notices_unread?, fixtures?, tournament? }` | First line of every connection. `challenges` = the user's open challenges, sent and received; `matches` = the user's matches in status `starting` or `live` |
@@ -1169,8 +1183,7 @@ A hub neither accepts nor emits these in v0.2, and they will not be reused with 
 `video_signal` and `challenge_canceled`; the header `X-On-Behalf-Of`; the scopes
 `tournament:join`, `tournament:run` and `referee`.
 
-**Reserved and not emitted in v0.2:** the events `match_paused` and `match_resumed`; the result `draw`; the match
-status `paused`.
+**Reserved and not emitted in v0.2:** the events `match_paused` and `match_resumed`; the match status `paused`.
 
 **Not used:** `match/{id}/undo` and an event `visit_reopened` (a closed visit is never reopened; corrections are
 amends); the paths `match/{id}/visit/darts`, `match/{id}/dart`, `match/{id}/dart/{dart_id}` and
@@ -1195,3 +1208,15 @@ v0.1 was a first draft that no hub implemented. v0.2 replaces it as a whole. The
 | Per-stream `seq` | `seq` per match, consecutive for every viewer, with `hidden` |
 | Free-form errors and `409 not_now` with a reason | One error body, a fixed catalogue of codes and `not_now` reasons (section 6) |
 | Objects sketched by example | Objects defined by the JSON Schema; calls by the OpenAPI document |
+
+## 17. Added since the first public version
+
+The version is still v0.2: everything here is an addition, and nothing was removed or renamed (section 8).
+
+**29 December 2026**
+
+- League matches over an even number of legs, which can end in a draw: `rules.format.max_legs` (section 11).
+- A round limit for the legs of league matches: `rules.round_limit`, with `by` in `leg_won` and `by` and `by_limit` in a
+  leg (section 11).
+- More values in the lists of the schema, all for leagues: notices, results, awards and reports to the staff of a league.
+- Corrected: section 15 said that the result `draw` is not used in v0.2. It is, as sections 10 and 11 say.
