@@ -1,0 +1,6 @@
+node_modules/
+npm-debug.log*
+*.anydart.jsonl
+!conformance/examples/*.anydart.jsonl
+report.json
+.anydart-protocol-build

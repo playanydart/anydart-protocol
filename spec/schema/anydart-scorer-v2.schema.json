@@ -1,0 +1,2478 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anydart.com/protocol/schema/anydart-scorer-v2.schema.json",
+  "title": "AnyDart Protocol (scorer), wire version 2, spec 0.5",
+  "description": "One message (the envelope and its data). Generated from conformance/lib/rules.mjs. Conditions that depend on hello capabilities or active profiles are in the descriptions only: the test kit (conformance/) checks those.",
+  "type": "object",
+  "properties": {
+    "type": {
+      "type": "string",
+      "description": "Message type, snake_case. Present: MUST."
+    },
+    "v": {
+      "const": 2,
+      "description": "Wire version: 2 for this protocol. Present: MUST."
+    },
+    "ts": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Send time, ISO-8601 UTC. Present: MUST."
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Per-sender, per-connection counter: +1 per message. Present: MUST."
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Unique message id (ULID or UUID). Present: MUST."
+    },
+    "in_reply_to": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The `id` of the command a reply answers; `null` on events. Present: MUST."
+    },
+    "data": {
+      "type": "object",
+      "description": "The payload: the tables below. Present: MUST."
+    }
+  },
+  "required": [
+    "type",
+    "v",
+    "ts",
+    "seq",
+    "id",
+    "in_reply_to",
+    "data"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "hello"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/data_hello"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "handshake_ack"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/data_handshake_ack"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "status"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/data_status"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "dart"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/data_dart"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "dart_updated"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/data_dart_updated"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "unlocated"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/data_unlocated"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "takeout_started"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/data_takeout_started"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "takeout_completed"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/data_takeout_completed"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "evidence"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/data_evidence"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "ack"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/data_ack"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "error"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/data_error"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "pong"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/data_pong"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "visit_total"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/data_visit_total"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "button"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/data_button"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "handshake"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/data_handshake"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "get_status"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/data_get_status"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "ping"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/data_ping"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "edit_dart"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/data_edit_dart"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "reject_dart"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/data_reject_dart"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "add_dart"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/data_add_dart"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "takeout"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/data_takeout"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "set_hints"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/data_set_hints"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "get_evidence"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/data_get_evidence"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "simulate_throw"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/data_simulate_throw"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "simulate_remove"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/data_simulate_remove"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "highlight"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/data_highlight"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "play_effect"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/data_play_effect"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "set_light"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/data_set_light"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "restart"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/data_restart"
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "position": {
+      "type": "object",
+      "properties": {
+        "x_mm": {
+          "type": "number"
+        },
+        "y_mm": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "x_mm",
+        "y_mm"
+      ]
+    },
+    "polar": {
+      "type": "object",
+      "properties": {
+        "r_mm": {
+          "type": "number"
+        },
+        "theta_deg": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "r_mm",
+        "theta_deg"
+      ]
+    },
+    "score": {
+      "type": "object",
+      "properties": {
+        "segment": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 25,
+          "description": "1-20, **25 for either bull**, 0 for a miss with no wedge. Present: MUST."
+        },
+        "ring": {
+          "enum": [
+            "inner_single",
+            "outer_single",
+            "single",
+            "triple",
+            "double",
+            "outer_bull",
+            "inner_bull",
+            "miss"
+          ],
+          "description": "`single` only for scorers that can't tell the two singles apart. Present: MUST."
+        },
+        "multiplier": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3,
+          "description": "Outer bull 1, inner bull 2, miss 0. Present: MUST."
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 60,
+          "description": "`segment` × `multiplier`. Present: MUST."
+        },
+        "label": {
+          "type": "string",
+          "description": "`S5`, `D16`, `T20`, `25`, `BULL`, `M5` (a miss beside the 5), `MISS`. Present: MUST."
+        }
+      },
+      "required": [
+        "segment",
+        "ring",
+        "multiplier",
+        "total",
+        "label"
+      ]
+    },
+    "dart": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Stable through every edit. Commands name darts by `id`. Present: MUST."
+        },
+        "cycle_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The cycle it landed in. Present: MUST."
+        },
+        "n": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Landing order in the cycle, from 1. Present: MUST."
+        },
+        "rev": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "+1 on every change to this dart. Present: MUST."
+        },
+        "ts": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When it landed (not when sent). Present: MUST."
+        },
+        "state": {
+          "enum": [
+            "in_board",
+            "missed",
+            "fell_out",
+            "rejected",
+            "removed"
+          ],
+          "description": "Section 4.2. Present: MUST."
+        },
+        "score": {
+          "$ref": "#/$defs/score",
+          "description": "As it landed (or as corrected). Table \"score\" below. Present: MUST."
+        },
+        "position": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/position"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "`{x_mm, y_mm}` in board mm (bull origin, y up). `null` only when there is no landing point (a bounce-out, an entered score). Present: MUST if capability positions."
+        },
+        "polar": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/polar"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "`{r_mm, theta_deg}`; the same point. Present: MAY if capability positions; otherwise MUST NOT."
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The scorer's own estimate, 0..1. Present: MUST if capability confidence."
+        },
+        "agreement": {
+          "anyOf": [
+            {
+              "enum": [
+                "unanimous",
+                "majority",
+                "single_view",
+                "none"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "v0.4. Multi-view scorers: did the views agree? `unanimous`, `majority`, `single_view`, `none`. Present: MUST if capability agreement."
+        },
+        "miss_kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "outside",
+                "bounce_out",
+                "unknown"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "v0.4. A missed dart: `outside` (hit outside the doubles; may keep its position and wedge), `bounce_out` (never stayed in: **no position**), `unknown`. Present: MAY if score.ring is miss; otherwise MUST NOT."
+        },
+        "placed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "v0.4. true: pushed in by hand, not thrown (the scorer saw a hand put it there). Present: MAY if capability placement_detection; otherwise MUST NOT."
+        },
+        "source": {
+          "enum": [
+            "auto",
+            "entered",
+            "corrected"
+          ],
+          "description": "`auto` (detected), `entered` (`add_dart`), `corrected` (`edit_dart`, or corrected in the scorer's own app). Present: MUST."
+        },
+        "corrected_from": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/score"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The score before the last correction. Present: MUST if source is corrected; otherwise MUST NOT."
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "What `get_evidence` can return for it (section 9). Present: MAY if profile evidence active; otherwise MUST NOT."
+        },
+        "analytics": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Section 16.2. Present: MAY if profile analytics active; otherwise MUST NOT."
+        },
+        "views": {
+          "anyOf": [
+            {
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "v0.4, section 16.9: each camera's own call. Present: MAY if profile views active; otherwise MUST NOT."
+        },
+        "x": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Vendor fields, only for extensions active on this connection."
+        }
+      },
+      "required": [
+        "id",
+        "cycle_id",
+        "n",
+        "rev",
+        "ts",
+        "state",
+        "score",
+        "source"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "score": {
+                "properties": {
+                  "ring": {
+                    "const": "miss"
+                  }
+                },
+                "required": [
+                  "ring"
+                ]
+              }
+            },
+            "required": [
+              "score"
+            ]
+          },
+          "else": {
+            "properties": {
+              "miss_kind": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source": {
+                "const": "corrected"
+              }
+            },
+            "required": [
+              "source"
+            ]
+          },
+          "then": {
+            "required": [
+              "corrected_from"
+            ],
+            "properties": {
+              "corrected_from": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "corrected_from": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "data_hello": {
+      "type": "object",
+      "properties": {
+        "role": {
+          "const": "scorer",
+          "description": "Present: MUST."
+        },
+        "protocol": {
+          "const": "anydart",
+          "description": "The wire name. Present: MUST."
+        },
+        "protocol_versions": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "description": "Must include 2. Present: MUST."
+        },
+        "session_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "This connection, for logs."
+        },
+        "scorer": {
+          "type": "object",
+          "description": "Present: MUST.",
+          "properties": {
+            "kind": {
+              "enum": [
+                "camera_fixed",
+                "camera_phone",
+                "electronic_board",
+                "manual"
+              ],
+              "description": "Self-declared. Present: MUST."
+            },
+            "vendor": {
+              "type": "string",
+              "minLength": 1,
+              "description": "A registered vendor name (`vendors.md`), lowercase. Present: MUST."
+            },
+            "model": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Present: MUST."
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Firmware or software version: listings name it. Present: MUST."
+            },
+            "device_id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Stable across restarts. Remote binding: the paired device. Present: MUST."
+            },
+            "cameras": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "How many cameras. Present: SHOULD if scorer.kind is a camera kind."
+            }
+          },
+          "required": [
+            "kind",
+            "vendor",
+            "model",
+            "version",
+            "device_id"
+          ]
+        },
+        "auth": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Remote binding: the device token. Local: MAY carry a pairing code. Present: MUST if remote binding."
+        },
+        "setup_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The scorer's own set-up page. Present: SHOULD if scorer.kind is a camera kind."
+        },
+        "capabilities": {
+          "type": "object",
+          "description": "Every flag absent = false. Present: MUST.",
+          "properties": {
+            "positions": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Darts carry board positions. Present: SHOULD."
+            },
+            "removal_detection": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Sees takeouts itself. Present: SHOULD."
+            },
+            "miss_detection": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Reports darts that missed the board. Present: SHOULD."
+            },
+            "bounce_out_detection": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": ""
+            },
+            "fell_out_detection": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": ""
+            },
+            "unlocated_events": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": ""
+            },
+            "confidence": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Present: SHOULD."
+            },
+            "agreement": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "v0.4: darts carry `agreement`."
+            },
+            "placement_detection": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "v0.4: darts may carry `placed`."
+            },
+            "app_corrections": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "v0.4: corrections made in the scorer's own app arrive as `dart_updated`."
+            },
+            "edit_dart": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Present: SHOULD."
+            },
+            "reject_dart": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Present: SHOULD."
+            },
+            "add_dart": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Present: SHOULD."
+            },
+            "takeout": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Present: SHOULD."
+            },
+            "hints": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The `set_hints` keys it uses."
+            },
+            "simulate": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Test scorers only."
+            },
+            "totals_only": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Section 8."
+            }
+          }
+        },
+        "profiles": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Profiles it supports, flat per profile: `{ name: { v, ... } }` (e.g. `{ inputs: { v: 1, buttons: [\"next\"] } }`)."
+        },
+        "extensions": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Vendor namespaces it speaks."
+        },
+        "board": {
+          "type": "object",
+          "description": "Present: MUST.",
+          "properties": {
+            "type": {
+              "enum": [
+                "steel_tip_standard",
+                "soft_tip_15_5",
+                "custom"
+              ],
+              "description": "Present: MUST."
+            },
+            "radius_mm": {
+              "type": "number",
+              "description": "Outer edge of the double. Present: MUST."
+            },
+            "board_radius_mm": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": ""
+            },
+            "bull_inner_mm": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Ring edges: how it scores a position. Present: MUST if capability positions."
+            },
+            "bull_outer_mm": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Present: MUST if capability positions."
+            },
+            "triple_inner_mm": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Present: MUST if capability positions."
+            },
+            "triple_outer_mm": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Present: MUST if capability positions."
+            },
+            "double_inner_mm": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Present: MUST if capability positions."
+            },
+            "double_outer_mm": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Present: MUST if capability positions."
+            },
+            "sectors": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              },
+              "description": "Numbers clockwise from the top: 20 of them. Present: MUST."
+            }
+          },
+          "required": [
+            "type",
+            "radius_mm",
+            "sectors"
+          ]
+        },
+        "coordinate_frame": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Fixed: `{origin: bull_centre, x: right, y: up, units: mm, theta_zero: +x, theta_dir: ccw}`. Present: MUST if capability positions."
+        }
+      },
+      "required": [
+        "role",
+        "protocol",
+        "protocol_versions",
+        "scorer",
+        "capabilities",
+        "board"
+      ]
+    },
+    "data_handshake_ack": {
+      "type": "object",
+      "properties": {
+        "accepted": {
+          "type": "boolean",
+          "description": "Present: MUST."
+        },
+        "negotiated_version": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "2. Present: MUST if accepted is true."
+        },
+        "profiles": {
+          "type": "object",
+          "description": "The profiles now active (both sides support them and the host asked); `{}` for none. Present: MUST."
+        },
+        "extensions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The vendor namespaces now active. Present: MUST."
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Why not. Present: MUST if accepted is false."
+        }
+      },
+      "required": [
+        "accepted",
+        "profiles",
+        "extensions"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "accepted": {
+                "const": true
+              }
+            },
+            "required": [
+              "accepted"
+            ]
+          },
+          "then": {
+            "required": [
+              "negotiated_version"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "accepted": {
+                "const": false
+              }
+            },
+            "required": [
+              "accepted"
+            ]
+          },
+          "then": {
+            "required": [
+              "reason"
+            ]
+          }
+        }
+      ]
+    },
+    "data_status": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "enum": [
+            "ready",
+            "throwing",
+            "busy",
+            "takeout_in_progress",
+            "not_ready"
+          ],
+          "description": "Present: MUST."
+        },
+        "not_ready_reason": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "enum": [
+                    "not_calibrated",
+                    "calibrating",
+                    "camera_lost",
+                    "hardware_fault",
+                    "setup_required",
+                    "stopped",
+                    "reset_required"
+                  ]
+                },
+                {
+                  "type": "string",
+                  "pattern": "^x_[a-z0-9]+_"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "v0.4 adds `stopped` (detection stopped on purpose) and `reset_required` (stuck: clear the board and reset the scorer). Present: MUST if state is not_ready; otherwise MUST NOT."
+        },
+        "cycle": {
+          "type": "object",
+          "description": "Present: MUST.",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "New for each cycle. Present: MUST."
+            },
+            "rev": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "+1 on every change to the cycle. Hosts apply only the highest. Present: MUST."
+            },
+            "darts": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/dart"
+              },
+              "description": "Every dart of the cycle in landing order, including missed, fell-out and rejected ones. Present: MUST."
+            }
+          },
+          "required": [
+            "id",
+            "rev",
+            "darts"
+          ]
+        },
+        "darts_in_board": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Darts physically in the board now. Present: MUST."
+        },
+        "health": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Present: SHOULD.",
+          "properties": {
+            "ok": {
+              "type": "boolean",
+              "description": "Present: MUST."
+            },
+            "warnings": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Codes; standard: `camera_moved` (v0.4), `low_light`, `calibration_old`, `camera_lost`; vendor codes `x_<vendor>_<code>`."
+            },
+            "cameras": {
+              "anyOf": [
+                {
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "v0.4: `[{id, connected, fps, calibration_error_px, calibrated_at}]`. Present: MAY if profile health active; otherwise MUST NOT.",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Generic: `cam1`, `cam2`, ... Present: MUST."
+                  },
+                  "calibration_error_px": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "v0.4: the fit error of its last calibration."
+                  },
+                  "calibrated_at": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "v0.4."
+                  }
+                },
+                "required": [
+                  "id"
+                ]
+              }
+            },
+            "calibration_drift_mm": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "How far the board seems to have moved since calibration. Present: MAY if profile health active; otherwise MUST NOT."
+            }
+          },
+          "required": [
+            "ok"
+          ]
+        },
+        "streams": {
+          "anyOf": [
+            {
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Section 9. Present: MAY if profile evidence with streams; otherwise MUST NOT."
+        },
+        "x": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Vendor fields, only for extensions active on this connection."
+        }
+      },
+      "required": [
+        "state",
+        "cycle",
+        "darts_in_board"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "not_ready"
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "required": [
+              "not_ready_reason"
+            ],
+            "properties": {
+              "not_ready_reason": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "not_ready_reason": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "data_dart": {
+      "$ref": "#/$defs/dart"
+    },
+    "data_dart_updated": {
+      "$ref": "#/$defs/dart"
+    },
+    "data_unlocated": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "For `get_evidence`. Present: MUST."
+        },
+        "cycle_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Present: MUST."
+        },
+        "ts": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Present: MUST."
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Present: MAY if profile evidence active; otherwise MUST NOT."
+        }
+      },
+      "required": [
+        "id",
+        "cycle_id",
+        "ts"
+      ]
+    },
+    "data_takeout_started": {
+      "type": "object",
+      "properties": {
+        "cycle_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The cycle being pulled. Present: MUST."
+        }
+      },
+      "required": [
+        "cycle_id"
+      ]
+    },
+    "data_takeout_completed": {
+      "type": "object",
+      "properties": {
+        "cycle_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The cycle that ended. Present: MUST."
+        },
+        "removed_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Present: MUST."
+        },
+        "darts_in_board": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Normally 0. Present: MUST."
+        },
+        "trigger": {
+          "enum": [
+            "detected",
+            "inferred",
+            "command",
+            "reset"
+          ],
+          "description": "`detected`, `inferred`, `command` (the host's `takeout`), `reset` (v0.4: the scorer's own reset or clear button). Present: MUST."
+        }
+      },
+      "required": [
+        "cycle_id",
+        "removed_count",
+        "darts_in_board",
+        "trigger"
+      ]
+    },
+    "data_evidence": {
+      "type": "object",
+      "properties": {
+        "dart_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "One of `dart_id`, `unlocated_id`, `cycle_id`, as asked."
+        },
+        "unlocated_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": ""
+        },
+        "cycle_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Present: MUST."
+        },
+        "stills": {
+          "anyOf": [
+            {
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "`[{camera_id, ts, mime, width, height, data_base64 | url, mark_px}]`."
+        },
+        "board_view": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "`{ts, mime, width, height, data_base64 | url, extent_mm, mm_per_px, mark_px}`."
+        },
+        "items": {
+          "anyOf": [
+            {
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "For a `cycle_id` request."
+        }
+      },
+      "required": [
+        "cycle_id"
+      ]
+    },
+    "data_ack": {
+      "type": "object",
+      "properties": {
+        "ok": {
+          "type": "boolean",
+          "description": "Present: MUST."
+        },
+        "command": {
+          "type": "string",
+          "description": "The command's `type`. Present: MUST."
+        },
+        "applied": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "What changed, e.g. `{dart_id}`."
+        },
+        "resulting_state": {
+          "anyOf": [
+            {
+              "enum": [
+                "ready",
+                "throwing",
+                "busy",
+                "takeout_in_progress",
+                "not_ready"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": ""
+        }
+      },
+      "required": [
+        "ok",
+        "command"
+      ]
+    },
+    "data_error": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "anyOf": [
+            {
+              "enum": [
+                "bad_command",
+                "invalid_args",
+                "unknown_command",
+                "unsupported_version",
+                "not_calibrated",
+                "board_busy",
+                "hardware_fault",
+                "camera_lost",
+                "simulate_disabled",
+                "internal",
+                "unknown_dart",
+                "unauthorized",
+                "not_supported",
+                "not_ready"
+              ]
+            },
+            {
+              "type": "string",
+              "pattern": "^x_[a-z0-9]+_"
+            }
+          ],
+          "description": "Section 6. Present: MUST."
+        },
+        "message": {
+          "type": "string",
+          "description": "For people. Present: MUST."
+        },
+        "fatal": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "true: the connection will close. Present: SHOULD."
+        },
+        "field": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The field at fault."
+        },
+        "context": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": ""
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ]
+    },
+    "data_pong": {
+      "type": "object",
+      "properties": {
+        "echo": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The ping's `nonce`. Present: MUST if the ping carried a nonce."
+        },
+        "server_time": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The scorer's clock (clock sync). Present: SHOULD."
+        }
+      }
+    },
+    "data_visit_total": {
+      "type": "object",
+      "properties": {
+        "cycle_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Present: MUST."
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 180,
+          "description": "Present: MUST."
+        },
+        "darts_used": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3,
+          "description": "Present: MUST."
+        },
+        "checkout": {
+          "type": "boolean",
+          "description": "Present: MUST."
+        },
+        "darts_at_double": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": ""
+        }
+      },
+      "required": [
+        "cycle_id",
+        "total",
+        "darts_used",
+        "checkout"
+      ]
+    },
+    "data_button": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "anyOf": [
+            {
+              "enum": [
+                "next",
+                "undo",
+                "menu"
+              ]
+            },
+            {
+              "type": "string",
+              "pattern": "^x_[a-z0-9]+_"
+            }
+          ],
+          "description": "Standard button name, or vendor name `x_<vendor>_<name>`. Present: MUST."
+        },
+        "ts": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "When the button was pressed (not when sent). Present: SHOULD."
+        }
+      },
+      "required": [
+        "name"
+      ]
+    },
+    "data_handshake": {
+      "type": "object",
+      "properties": {
+        "role": {
+          "const": "host",
+          "description": "Present: MUST."
+        },
+        "client_version": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Present: MUST."
+        },
+        "accept_protocol_versions": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "description": "Present: MUST."
+        },
+        "use_profiles": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Profiles it wants on."
+        },
+        "use_extensions": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Vendor namespaces it wants on."
+        }
+      },
+      "required": [
+        "role",
+        "client_version",
+        "accept_protocol_versions"
+      ]
+    },
+    "data_get_status": {
+      "type": "object",
+      "properties": {}
+    },
+    "data_ping": {
+      "type": "object",
+      "properties": {
+        "nonce": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": ""
+        }
+      }
+    },
+    "data_edit_dart": {
+      "type": "object",
+      "properties": {
+        "dart_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Present: MUST."
+        },
+        "set": {
+          "type": "object",
+          "description": "Exactly one of `{position}`, `{score: {segment, ring}}`, `{missed: true, segment?}`. Present: MUST."
+        }
+      },
+      "required": [
+        "dart_id",
+        "set"
+      ]
+    },
+    "data_reject_dart": {
+      "type": "object",
+      "properties": {
+        "dart_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Present: MUST."
+        }
+      },
+      "required": [
+        "dart_id"
+      ]
+    },
+    "data_add_dart": {
+      "type": "object",
+      "properties": {
+        "score": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Exactly one of `score: {segment, ring}`, `position`, `missed: true` (+ `segment?`)."
+        },
+        "position": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": ""
+        },
+        "missed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": ""
+        },
+        "segment": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 20
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "With `missed`."
+        }
+      }
+    },
+    "data_takeout": {
+      "type": "object",
+      "properties": {}
+    },
+    "data_set_hints": {
+      "type": "object",
+      "properties": {
+        "expect_darts": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": ""
+        }
+      }
+    },
+    "data_get_evidence": {
+      "type": "object",
+      "properties": {
+        "dart_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "One of the three."
+        },
+        "unlocated_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": ""
+        },
+        "cycle_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": ""
+        },
+        "max_width": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": ""
+        }
+      }
+    },
+    "data_simulate_throw": {
+      "type": "object",
+      "properties": {}
+    },
+    "data_simulate_remove": {
+      "type": "object",
+      "properties": {}
+    },
+    "data_highlight": {
+      "type": "object",
+      "properties": {
+        "targets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "segment": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 25,
+                "description": "1-20, 25 for bull, 0 for no wedge. Present: MUST."
+              },
+              "ring": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "inner_single",
+                      "outer_single",
+                      "single",
+                      "triple",
+                      "double",
+                      "outer_bull",
+                      "inner_bull",
+                      "miss",
+                      "all"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Ring to highlight, or `all`."
+              },
+              "color": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^#[0-9A-Fa-f]{6}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Per-target `#RRGGBB` colour, overriding `data.color`."
+              }
+            },
+            "required": [
+              "segment"
+            ]
+          },
+          "description": "Segments to highlight; empty array `[]` clears all highlights. Present: MUST."
+        },
+        "color": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Default `#RRGGBB` colour for targets that omit `color`."
+        }
+      },
+      "required": [
+        "targets"
+      ]
+    },
+    "data_play_effect": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "enum": [
+            "celebrate",
+            "warn",
+            "attention",
+            "idle"
+          ],
+          "description": "Generic effect name, not a game event. Present: MUST."
+        },
+        "duration_ms": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Optional duration in milliseconds."
+        }
+      },
+      "required": [
+        "name"
+      ]
+    },
+    "data_set_light": {
+      "type": "object",
+      "properties": {
+        "light": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Light name, e.g. `board` or `ring`. Present: MUST."
+        },
+        "on": {
+          "type": "boolean",
+          "description": "Turn the light on or off. Present: MUST."
+        },
+        "brightness": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "0..1."
+        },
+        "color": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "`#RRGGBB` colour."
+        }
+      },
+      "required": [
+        "light",
+        "on"
+      ]
+    },
+    "data_restart": {
+      "type": "object",
+      "properties": {}
+    }
+  }
+}

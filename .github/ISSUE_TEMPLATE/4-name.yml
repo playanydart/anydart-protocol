@@ -1,0 +1,33 @@
+name: Register a name for your additions
+description: A short name for your own messages and fields, so that two makers never use the same one
+labels: ["needs answer"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The names stand in spec/vendors.md, and section 15.3 of the Scorer Protocol says how they are used. To try something out you need no name: use `exp`.
+  - type: input
+    id: name
+    attributes:
+      label: The name
+      description: Lowercase letters and digits, 2 to 16 characters.
+    validations:
+      required: true
+  - type: input
+    id: maker
+    attributes:
+      label: The maker
+      description: The company, project or person that uses it.
+    validations:
+      required: true
+  - type: input
+    id: contact
+    attributes:
+      label: A public contact
+      description: A web page or an address that everybody may see. It goes into the public list.
+    validations:
+      required: true
+  - type: input
+    id: docs
+    attributes:
+      label: Where are your additions described? (optional)

@@ -1,0 +1,35 @@
+name: A proposed change
+description: Something the standard should do that it does not do today
+labels: ["proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        GOVERNANCE.md says how a change is decided today, and which rules are only proposed.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is the problem, and who has it?
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What is the smallest change that solves it?
+    validations:
+      required: true
+  - type: textarea
+    id: breaks
+    attributes:
+      label: Does it break anything that works today?
+    validations:
+      required: true
+  - type: dropdown
+    id: product
+    attributes:
+      label: Do you make a product that would use it?
+      options:
+        - "Yes"
+        - "No"
+    validations:
+      required: true

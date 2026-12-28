@@ -1,0 +1,26 @@
+{
+  "name": "anydart-sdk-js",
+  "version": "0.2.0",
+  "description": "AnyDart Match API client: calls, streams, matchReducer. Zero dependencies.",
+  "type": "module",
+  "private": true,
+  "license": "Apache-2.0",
+  "exports": {
+    ".": "./index.js",
+    "./stream": "./stream.js",
+    "./reducer": "./reducer.js",
+    "./rules-build": "./rules-build.js"
+  },
+  "types": "./types.d.ts",
+  "engines": {
+    "node": ">=24"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/playanydart/anydart-protocol.git",
+    "directory": "sdk/js"
+  },
+  "bugs": {
+    "url": "https://github.com/playanydart/anydart-protocol/issues"
+  }
+}

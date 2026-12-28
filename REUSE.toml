@@ -1,0 +1,43 @@
+version = 1
+
+# Documentation and the repository's own files.
+[[annotations]]
+path = [
+  "README.md",
+  "CONTRIBUTING.md",
+  "GOVERNANCE.md",
+  "SECURITY.md",
+  "CODE_OF_CONDUCT.md",
+  "CHANGELOG.md",
+  "LICENSE",
+  ".gitignore",
+  ".github/**",
+]
+SPDX-FileCopyrightText = "AnyDart LLC"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# The machine-readable files, the test kit and the SDK.
+[[annotations]]
+path = [
+  "spec/schema/**",
+  "spec/openapi/**",
+  "conformance/**",
+  "sdk/**",
+]
+SPDX-FileCopyrightText = "AnyDart LLC"
+SPDX-License-Identifier = "Apache-2.0"
+
+# The protocol text.
+[[annotations]]
+path = "spec/*.md"
+SPDX-FileCopyrightText = "AnyDart LLC"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# The kit's and the SDK's documentation (later annotations win over the code annotation above).
+[[annotations]]
+path = [
+  "conformance/**/*.md",
+  "sdk/**/*.md",
+]
+SPDX-FileCopyrightText = "AnyDart LLC"
+SPDX-License-Identifier = "CC-BY-4.0"

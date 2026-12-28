@@ -1,0 +1,1923 @@
+{
+  "kit": "0.4.0",
+  "spec": "0.4",
+  "date": "2026-11-30T13:14:27.870Z",
+  "target": "ws://localhost:18777/anydart",
+  "scorer": {
+    "kind": "camera_fixed",
+    "vendor": "exp",
+    "model": "anydart-conform",
+    "version": "0.4.0",
+    "device_id": "anydart-conform-kit",
+    "cameras": 3
+  },
+  "capabilities": {
+    "positions": true,
+    "removal_detection": true,
+    "miss_detection": true,
+    "bounce_out_detection": true,
+    "fell_out_detection": true,
+    "unlocated_events": true,
+    "confidence": true,
+    "agreement": true,
+    "edit_dart": true,
+    "reject_dart": true,
+    "add_dart": true,
+    "takeout": true,
+    "hints": [
+      "expect_darts"
+    ],
+    "simulate": false
+  },
+  "profiles_active": [],
+  "level": {
+    "n": 0,
+    "name": "not yet compatible",
+    "next": {
+      "level": 1,
+      "name": "Compatible",
+      "need": [
+        "a session with real darts (--throw)"
+      ]
+    }
+  },
+  "qualities": [
+    {
+      "id": "removal_detection",
+      "text": "Sees the board cleared by itself (takeout)",
+      "has": true,
+      "workaround": "Next player in the app, or the scorer's own Reset"
+    },
+    {
+      "id": "miss_detection",
+      "text": "Reports darts that missed the board",
+      "has": true,
+      "workaround": "Next player counts the darts not thrown as misses; a player can add a miss"
+    },
+    {
+      "id": "confidence",
+      "text": "Gives a confidence value with each dart",
+      "has": true,
+      "workaround": "Referees look at the evidence instead"
+    },
+    {
+      "id": "remote",
+      "text": "Connects to the hub by itself (remote binding)",
+      "has": false,
+      "workaround": "An app on the same computer or network that uses the Match API"
+    }
+  ],
+  "steps": [
+    {
+      "id": "hello",
+      "ok": true,
+      "text": "hello from exp anydart-conform 0.4.0"
+    },
+    {
+      "id": "handshake",
+      "ok": true,
+      "text": "handshake accepted (profiles on: none)"
+    },
+    {
+      "id": "get_status",
+      "ok": true,
+      "text": "status: ready, cycle with 0 darts"
+    },
+    {
+      "id": "ping",
+      "ok": true,
+      "text": "pong echoes the nonce"
+    },
+    {
+      "id": "B5",
+      "ok": true,
+      "text": "unknown command -> error unknown_command, still connected"
+    },
+    {
+      "id": "B6",
+      "ok": true,
+      "text": "simulate_throw without capability -> error not_supported"
+    },
+    {
+      "id": "set_hints",
+      "ok": true,
+      "text": "set_hints -> ack"
+    },
+    {
+      "id": "B14",
+      "ok": true,
+      "text": "add_dart {\"score\":{\"segment\":20,\"ring\":\"triple\"}} -> T20 (entered)"
+    },
+    {
+      "id": "B14",
+      "ok": true,
+      "text": "add_dart {\"missed\":true,\"segment\":5} -> M5 (entered)"
+    },
+    {
+      "id": "B14",
+      "ok": true,
+      "text": "add_dart {\"position\":{\"x_mm\":0,\"y_mm\":103}} -> T20 (entered)"
+    },
+    {
+      "id": "B14",
+      "ok": true,
+      "text": "added darts scored T20 M5 T20 (expected T20 M5 T20)"
+    },
+    {
+      "id": "B11",
+      "ok": true,
+      "text": "status lists all 3 darts"
+    },
+    {
+      "id": "B15",
+      "ok": true,
+      "text": "edit_dart T20 -> S19: S19 (corrected, from T20)"
+    },
+    {
+      "id": "B15",
+      "ok": true,
+      "text": "reject_dart: state rejected, still listed: true"
+    },
+    {
+      "id": "B16",
+      "ok": true,
+      "text": "edit_dart of an unknown id -> error unknown_dart"
+    },
+    {
+      "id": "B17",
+      "ok": true,
+      "text": "takeout -> takeout_completed (command)"
+    },
+    {
+      "id": "B13",
+      "ok": true,
+      "text": "a new, empty cycle after the takeout (0 darts)"
+    },
+    {
+      "id": "B16",
+      "ok": true,
+      "text": "the previous cycle's dart can still be corrected (ack)"
+    },
+    {
+      "id": "B18",
+      "ok": true,
+      "text": "reconnect: a fresh hello, the same cycle and darts"
+    }
+  ],
+  "results": [
+    {
+      "rule": "F:envelope.type",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `envelope.type` as the section 18 table says",
+      "pass": 41,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:envelope.v",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `envelope.v` as the section 18 table says",
+      "pass": 41,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:envelope.ts",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `envelope.ts` as the section 18 table says",
+      "pass": 41,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:envelope.seq",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `envelope.seq` as the section 18 table says",
+      "pass": 41,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:envelope.id",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `envelope.id` as the section 18 table says",
+      "pass": 41,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:envelope.in_reply_to",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `envelope.in_reply_to` as the section 18 table says",
+      "pass": 41,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:envelope.data",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `envelope.data` as the section 18 table says",
+      "pass": 41,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "B2",
+      "level": "MUST",
+      "section": "3",
+      "text": "Every message carries the envelope; `v` is 2; `id`s are unique.",
+      "pass": 82,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "B1",
+      "level": "MUST",
+      "section": "2",
+      "text": "The scorer speaks first: `hello` is its first message on every connection (within 5 s).",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:hello.role",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `hello.role` as the section 18 table says",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:hello.protocol",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `hello.protocol` as the section 18 table says",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:hello.protocol_versions",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `hello.protocol_versions` as the section 18 table says",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:hello.scorer",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `hello.scorer` as the section 18 table says",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:hello.scorer.kind",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `hello.scorer.kind` as the section 18 table says",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:hello.scorer.vendor",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `hello.scorer.vendor` as the section 18 table says",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:hello.scorer.model",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `hello.scorer.model` as the section 18 table says",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:hello.scorer.version",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `hello.scorer.version` as the section 18 table says",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:hello.scorer.device_id",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `hello.scorer.device_id` as the section 18 table says",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:hello.scorer.cameras",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `hello.scorer.cameras` as the section 18 table says",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:hello.setup_url",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `hello.setup_url` as the section 18 table says",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:hello.capabilities",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `hello.capabilities` as the section 18 table says",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:hello.capabilities.positions",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `hello.capabilities.positions` as the section 18 table says",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:hello.capabilities.removal_detection",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `hello.capabilities.removal_detection` as the section 18 table says",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:hello.capabilities.miss_detection",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `hello.capabilities.miss_detection` as the section 18 table says",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:hello.capabilities.bounce_out_detection",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `hello.capabilities.bounce_out_detection` as the section 18 table says",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:hello.capabilities.fell_out_detection",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `hello.capabilities.fell_out_detection` as the section 18 table says",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:hello.capabilities.unlocated_events",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `hello.capabilities.unlocated_events` as the section 18 table says",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:hello.capabilities.confidence",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `hello.capabilities.confidence` as the section 18 table says",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:hello.capabilities.agreement",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `hello.capabilities.agreement` as the section 18 table says",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:hello.capabilities.edit_dart",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `hello.capabilities.edit_dart` as the section 18 table says",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:hello.capabilities.reject_dart",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `hello.capabilities.reject_dart` as the section 18 table says",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:hello.capabilities.add_dart",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `hello.capabilities.add_dart` as the section 18 table says",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:hello.capabilities.takeout",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `hello.capabilities.takeout` as the section 18 table says",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:hello.capabilities.hints",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `hello.capabilities.hints` as the section 18 table says",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:hello.capabilities.simulate",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `hello.capabilities.simulate` as the section 18 table says",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:hello.profiles",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `hello.profiles` as the section 18 table says",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:hello.extensions",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `hello.extensions` as the section 18 table says",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:hello.board",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `hello.board` as the section 18 table says",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:hello.board.type",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `hello.board.type` as the section 18 table says",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:hello.board.radius_mm",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `hello.board.radius_mm` as the section 18 table says",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:hello.board.board_radius_mm",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `hello.board.board_radius_mm` as the section 18 table says",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:hello.board.bull_inner_mm",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `hello.board.bull_inner_mm` as the section 18 table says",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:hello.board.bull_outer_mm",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `hello.board.bull_outer_mm` as the section 18 table says",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:hello.board.triple_inner_mm",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `hello.board.triple_inner_mm` as the section 18 table says",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:hello.board.triple_outer_mm",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `hello.board.triple_outer_mm` as the section 18 table says",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:hello.board.double_inner_mm",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `hello.board.double_inner_mm` as the section 18 table says",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:hello.board.double_outer_mm",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `hello.board.double_outer_mm` as the section 18 table says",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:hello.board.sectors",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `hello.board.sectors` as the section 18 table says",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:hello.coordinate_frame",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `hello.coordinate_frame` as the section 18 table says",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "B3",
+      "level": "SHOULD",
+      "section": "3",
+      "text": "`seq` goes up by exactly 1 per message on each connection, so a host can tell a message was lost. (v0.3 said per sender; v0.4 makes it per connection.)",
+      "pass": 39,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "B4",
+      "level": "MUST",
+      "section": "6",
+      "text": "Every command gets exactly one reply, with `in_reply_to` set to the command's `id` (within 2 s): its own reply type, `ack`, or `error`. Events carry `in_reply_to: null`.",
+      "pass": 44,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:handshake_ack.accepted",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `handshake_ack.accepted` as the section 18 table says",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:handshake_ack.negotiated_version",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `handshake_ack.negotiated_version` as the section 18 table says",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:handshake_ack.profiles",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `handshake_ack.profiles` as the section 18 table says",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:handshake_ack.extensions",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `handshake_ack.extensions` as the section 18 table says",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:handshake_ack.reason",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `handshake_ack.reason` as the section 18 table says",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.state",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.state` as the section 18 table says",
+      "pass": 16,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle` as the section 18 table says",
+      "pass": 16,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.id",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.id` as the section 18 table says",
+      "pass": 16,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.rev",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.rev` as the section 18 table says",
+      "pass": 16,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.darts",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.darts` as the section 18 table says",
+      "pass": 16,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.darts_in_board",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.darts_in_board` as the section 18 table says",
+      "pass": 16,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.health",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.health` as the section 18 table says",
+      "pass": 16,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.health.ok",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.health.ok` as the section 18 table says",
+      "pass": 16,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.health.warnings",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.health.warnings` as the section 18 table says",
+      "pass": 16,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.streams",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.streams` as the section 18 table says",
+      "pass": 16,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "B8",
+      "level": "MUST",
+      "section": "15.2",
+      "text": "No messages or fields for profiles or extensions that aren't active on this connection.",
+      "pass": 37,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "B7",
+      "level": "SHOULD",
+      "section": "5",
+      "text": "No dart or takeout events before the handshake is accepted (a `status` snapshot is fine); a `status` right after `handshake_ack`.",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "B11",
+      "level": "MUST",
+      "section": "5",
+      "text": "`cycle.rev` never goes down within a cycle; `status.cycle.darts` holds every dart reported in that cycle, in landing order (`n` = 1, 2, 3...).",
+      "pass": 46,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:pong.echo",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `pong.echo` as the section 18 table says",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:pong.server_time",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `pong.server_time` as the section 18 table says",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:error.code",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `error.code` as the section 18 table says",
+      "pass": 3,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:error.message",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `error.message` as the section 18 table says",
+      "pass": 3,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:error.fatal",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `error.fatal` as the section 18 table says",
+      "pass": 3,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:error.field",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `error.field` as the section 18 table says",
+      "pass": 3,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:error.context",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `error.context` as the section 18 table says",
+      "pass": 3,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "B5",
+      "level": "MUST",
+      "section": "3",
+      "text": "An unknown command gets `error` `unknown_command`, and the connection stays open.",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "B6",
+      "level": "MUST",
+      "section": "6",
+      "text": "A command the scorer doesn't support (its capability false) gets `error` `not_supported`.",
+      "pass": 1,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:ack.ok",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `ack.ok` as the section 18 table says",
+      "pass": 8,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:ack.command",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `ack.command` as the section 18 table says",
+      "pass": 8,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:ack.applied",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `ack.applied` as the section 18 table says",
+      "pass": 8,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:ack.resulting_state",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `ack.resulting_state` as the section 18 table says",
+      "pass": 8,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:dart.id",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `dart.id` as the section 18 table says",
+      "pass": 3,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:dart.cycle_id",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `dart.cycle_id` as the section 18 table says",
+      "pass": 3,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:dart.n",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `dart.n` as the section 18 table says",
+      "pass": 3,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:dart.rev",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `dart.rev` as the section 18 table says",
+      "pass": 3,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:dart.ts",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `dart.ts` as the section 18 table says",
+      "pass": 3,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:dart.state",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `dart.state` as the section 18 table says",
+      "pass": 3,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:dart.score.segment",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `dart.score.segment` as the section 18 table says",
+      "pass": 3,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:dart.score.ring",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `dart.score.ring` as the section 18 table says",
+      "pass": 3,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:dart.score.multiplier",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `dart.score.multiplier` as the section 18 table says",
+      "pass": 3,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:dart.score.total",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `dart.score.total` as the section 18 table says",
+      "pass": 3,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:dart.score.label",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `dart.score.label` as the section 18 table says",
+      "pass": 3,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:dart.score",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `dart.score` as the section 18 table says",
+      "pass": 3,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:dart.position",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `dart.position` as the section 18 table says",
+      "pass": 3,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:dart.confidence",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `dart.confidence` as the section 18 table says",
+      "pass": 3,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:dart.agreement",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `dart.agreement` as the section 18 table says",
+      "pass": 3,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:dart.source",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `dart.source` as the section 18 table says",
+      "pass": 3,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "B9",
+      "level": "MUST",
+      "section": "7",
+      "text": "A dart's score is consistent: ring, multiplier, total and label agree (bulls are segment 25; the inner bull 25 × 2).",
+      "pass": 24,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.darts[0].id",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.darts[0].id` as the section 18 table says",
+      "pass": 7,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.darts[0].cycle_id",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.darts[0].cycle_id` as the section 18 table says",
+      "pass": 7,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.darts[0].n",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.darts[0].n` as the section 18 table says",
+      "pass": 7,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.darts[0].rev",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.darts[0].rev` as the section 18 table says",
+      "pass": 7,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.darts[0].ts",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.darts[0].ts` as the section 18 table says",
+      "pass": 7,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.darts[0].state",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.darts[0].state` as the section 18 table says",
+      "pass": 7,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.darts[0].score.segment",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.darts[0].score.segment` as the section 18 table says",
+      "pass": 7,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.darts[0].score.ring",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.darts[0].score.ring` as the section 18 table says",
+      "pass": 7,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.darts[0].score.multiplier",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.darts[0].score.multiplier` as the section 18 table says",
+      "pass": 7,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.darts[0].score.total",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.darts[0].score.total` as the section 18 table says",
+      "pass": 7,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.darts[0].score.label",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.darts[0].score.label` as the section 18 table says",
+      "pass": 7,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.darts[0].score",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.darts[0].score` as the section 18 table says",
+      "pass": 7,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.darts[0].position",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.darts[0].position` as the section 18 table says",
+      "pass": 7,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.darts[0].confidence",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.darts[0].confidence` as the section 18 table says",
+      "pass": 7,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.darts[0].agreement",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.darts[0].agreement` as the section 18 table says",
+      "pass": 7,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.darts[0].source",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.darts[0].source` as the section 18 table says",
+      "pass": 7,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "B14",
+      "level": "MUST",
+      "section": "6",
+      "text": "`add_dart` adds a dart to the current cycle with `source: entered`.",
+      "pass": 3,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.darts[1].id",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.darts[1].id` as the section 18 table says",
+      "pass": 6,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.darts[1].cycle_id",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.darts[1].cycle_id` as the section 18 table says",
+      "pass": 6,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.darts[1].n",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.darts[1].n` as the section 18 table says",
+      "pass": 6,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.darts[1].rev",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.darts[1].rev` as the section 18 table says",
+      "pass": 6,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.darts[1].ts",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.darts[1].ts` as the section 18 table says",
+      "pass": 6,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.darts[1].state",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.darts[1].state` as the section 18 table says",
+      "pass": 6,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.darts[1].score.segment",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.darts[1].score.segment` as the section 18 table says",
+      "pass": 6,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.darts[1].score.ring",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.darts[1].score.ring` as the section 18 table says",
+      "pass": 6,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.darts[1].score.multiplier",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.darts[1].score.multiplier` as the section 18 table says",
+      "pass": 6,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.darts[1].score.total",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.darts[1].score.total` as the section 18 table says",
+      "pass": 6,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.darts[1].score.label",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.darts[1].score.label` as the section 18 table says",
+      "pass": 6,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.darts[1].score",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.darts[1].score` as the section 18 table says",
+      "pass": 6,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.darts[1].position",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.darts[1].position` as the section 18 table says",
+      "pass": 6,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.darts[1].confidence",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.darts[1].confidence` as the section 18 table says",
+      "pass": 6,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.darts[1].agreement",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.darts[1].agreement` as the section 18 table says",
+      "pass": 6,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.darts[1].source",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.darts[1].source` as the section 18 table says",
+      "pass": 6,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.darts[2].id",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.darts[2].id` as the section 18 table says",
+      "pass": 5,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.darts[2].cycle_id",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.darts[2].cycle_id` as the section 18 table says",
+      "pass": 5,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.darts[2].n",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.darts[2].n` as the section 18 table says",
+      "pass": 5,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.darts[2].rev",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.darts[2].rev` as the section 18 table says",
+      "pass": 5,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.darts[2].ts",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.darts[2].ts` as the section 18 table says",
+      "pass": 5,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.darts[2].state",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.darts[2].state` as the section 18 table says",
+      "pass": 5,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.darts[2].score.segment",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.darts[2].score.segment` as the section 18 table says",
+      "pass": 5,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.darts[2].score.ring",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.darts[2].score.ring` as the section 18 table says",
+      "pass": 5,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.darts[2].score.multiplier",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.darts[2].score.multiplier` as the section 18 table says",
+      "pass": 5,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.darts[2].score.total",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.darts[2].score.total` as the section 18 table says",
+      "pass": 5,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.darts[2].score.label",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.darts[2].score.label` as the section 18 table says",
+      "pass": 5,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.darts[2].score",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.darts[2].score` as the section 18 table says",
+      "pass": 5,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.darts[2].position",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.darts[2].position` as the section 18 table says",
+      "pass": 5,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.darts[2].confidence",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.darts[2].confidence` as the section 18 table says",
+      "pass": 5,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.darts[2].agreement",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.darts[2].agreement` as the section 18 table says",
+      "pass": 5,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.darts[2].source",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.darts[2].source` as the section 18 table says",
+      "pass": 5,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:dart_updated.id",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `dart_updated.id` as the section 18 table says",
+      "pass": 3,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:dart_updated.cycle_id",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `dart_updated.cycle_id` as the section 18 table says",
+      "pass": 3,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:dart_updated.n",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `dart_updated.n` as the section 18 table says",
+      "pass": 3,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:dart_updated.rev",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `dart_updated.rev` as the section 18 table says",
+      "pass": 3,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:dart_updated.ts",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `dart_updated.ts` as the section 18 table says",
+      "pass": 3,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:dart_updated.state",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `dart_updated.state` as the section 18 table says",
+      "pass": 3,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:dart_updated.score.segment",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `dart_updated.score.segment` as the section 18 table says",
+      "pass": 3,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:dart_updated.score.ring",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `dart_updated.score.ring` as the section 18 table says",
+      "pass": 3,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:dart_updated.score.multiplier",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `dart_updated.score.multiplier` as the section 18 table says",
+      "pass": 3,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:dart_updated.score.total",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `dart_updated.score.total` as the section 18 table says",
+      "pass": 3,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:dart_updated.score.label",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `dart_updated.score.label` as the section 18 table says",
+      "pass": 3,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:dart_updated.score",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `dart_updated.score` as the section 18 table says",
+      "pass": 3,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:dart_updated.position",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `dart_updated.position` as the section 18 table says",
+      "pass": 3,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:dart_updated.confidence",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `dart_updated.confidence` as the section 18 table says",
+      "pass": 3,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:dart_updated.agreement",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `dart_updated.agreement` as the section 18 table says",
+      "pass": 3,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:dart_updated.source",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `dart_updated.source` as the section 18 table says",
+      "pass": 3,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:dart_updated.corrected_from.segment",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `dart_updated.corrected_from.segment` as the section 18 table says",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:dart_updated.corrected_from.ring",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `dart_updated.corrected_from.ring` as the section 18 table says",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:dart_updated.corrected_from.multiplier",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `dart_updated.corrected_from.multiplier` as the section 18 table says",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:dart_updated.corrected_from.total",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `dart_updated.corrected_from.total` as the section 18 table says",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:dart_updated.corrected_from.label",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `dart_updated.corrected_from.label` as the section 18 table says",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:dart_updated.corrected_from",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `dart_updated.corrected_from` as the section 18 table says",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "B12",
+      "level": "MUST",
+      "section": "5",
+      "text": "`dart_updated` names a known dart, keeps its `id` and `cycle_id`, and has a higher `rev`.",
+      "pass": 9,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "B15",
+      "level": "MUST",
+      "section": "6",
+      "text": "`edit_dart` keeps the dart's `id`, sets `source: corrected` and `corrected_from`, and raises `rev`; `reject_dart` sets `state: rejected` and the dart stays in the cycle.",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.darts[0].corrected_from.segment",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.darts[0].corrected_from.segment` as the section 18 table says",
+      "pass": 3,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.darts[0].corrected_from.ring",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.darts[0].corrected_from.ring` as the section 18 table says",
+      "pass": 3,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.darts[0].corrected_from.multiplier",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.darts[0].corrected_from.multiplier` as the section 18 table says",
+      "pass": 3,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.darts[0].corrected_from.total",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.darts[0].corrected_from.total` as the section 18 table says",
+      "pass": 3,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.darts[0].corrected_from.label",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.darts[0].corrected_from.label` as the section 18 table says",
+      "pass": 3,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:status.cycle.darts[0].corrected_from",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `status.cycle.darts[0].corrected_from` as the section 18 table says",
+      "pass": 3,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "B16",
+      "level": "MUST",
+      "section": "6",
+      "text": "Darts of the previous cycle can still be edited and rejected; other ids get `error` `unknown_dart`.",
+      "pass": 2,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:takeout_started.cycle_id",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `takeout_started.cycle_id` as the section 18 table says",
+      "pass": 1,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:takeout_completed.cycle_id",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `takeout_completed.cycle_id` as the section 18 table says",
+      "pass": 1,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:takeout_completed.removed_count",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `takeout_completed.removed_count` as the section 18 table says",
+      "pass": 1,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:takeout_completed.darts_in_board",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `takeout_completed.darts_in_board` as the section 18 table says",
+      "pass": 1,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "F:takeout_completed.trigger",
+      "level": "MUST",
+      "section": "18",
+      "text": "the field `takeout_completed.trigger` as the section 18 table says",
+      "pass": 1,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "B13",
+      "level": "MUST",
+      "section": "5",
+      "text": "`takeout_completed` names the current cycle; the next `status` shows a new, empty cycle.",
+      "pass": 3,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "B17",
+      "level": "MUST",
+      "section": "6",
+      "text": "`takeout` ends the cycle with `takeout_completed` `trigger: command`.",
+      "pass": 1,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "B18",
+      "level": "MUST",
+      "section": "12",
+      "text": "After a reconnect, a fresh `hello`; `get_status` shows the same cycle and darts as before.",
+      "pass": 1,
+      "fail": 0,
+      "examples": []
+    },
+    {
+      "rule": "B20",
+      "level": "MUST",
+      "section": "4.1",
+      "text": "Every dart that lands is reported, however many: no turn size, no dropped 4th dart.",
+      "pass": 0,
+      "fail": 0,
+      "skipped": "needs real darts: run with --throw",
+      "examples": []
+    },
+    {
+      "rule": "B21",
+      "level": "MUST",
+      "section": "4.1",
+      "text": "With `removal_detection`: pulling the darts gives `takeout_started` (optional) then `takeout_completed` `trigger: detected`.",
+      "pass": 0,
+      "fail": 0,
+      "skipped": "needs real darts: run with --throw",
+      "examples": []
+    },
+    {
+      "rule": "B10",
+      "level": "SHOULD",
+      "section": "7",
+      "text": "A dart's position scores the same as its score on the board declared in `hello` (corrected and entered darts excepted).",
+      "pass": 0,
+      "fail": 0,
+      "skipped": "not exercised in this run",
+      "examples": []
+    },
+    {
+      "rule": "B19",
+      "level": "MUST",
+      "section": "7",
+      "text": "A bounce-out has no position (`position: null`). v0.4.",
+      "pass": 0,
+      "fail": 0,
+      "skipped": "not exercised in this run",
+      "examples": []
+    },
+    {
+      "rule": "B22",
+      "level": "SHOULD",
+      "section": "5",
+      "text": "Corrections made in the scorer's own app arrive as `dart_updated` (`source: corrected`) and set `capabilities.app_corrections`. v0.4.",
+      "pass": 0,
+      "fail": 0,
+      "skipped": "not checkable from outside: declare it",
+      "examples": []
+    },
+    {
+      "rule": "B23",
+      "level": "SHOULD",
+      "section": "10",
+      "text": "With the `health` profile: a camera or board that moved since calibration raises the `camera_moved` warning before play goes on. v0.4.",
+      "pass": 0,
+      "fail": 0,
+      "skipped": "not checkable from outside: declare it",
+      "examples": []
+    },
+    {
+      "rule": "B24",
+      "level": "SHOULD",
+      "section": "11",
+      "text": "A scorer that can't score (stopped, stuck, calibrating) says so with `not_ready` and a reason rather than staying silent. v0.4.",
+      "pass": 0,
+      "fail": 0,
+      "skipped": "not checkable from outside: declare it",
+      "examples": []
+    }
+  ],
+  "log_sha256": "e965b1e2c159d7c1a82e30d026e47394306aabd1efc01ce668ac235d2a63242d"
+}

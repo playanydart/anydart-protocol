@@ -1,0 +1,15 @@
+The AnyDart Protocol has two licences. Copyright: AnyDart LLC.
+
+1. The text of the specifications (spec/*.md) and the documentation (the other
+   Markdown files) are licensed under CC-BY-4.0, Creative Commons Attribution
+   4.0 International. Full text: LICENSES/CC-BY-4.0.txt
+   Please name "AnyDart LLC" as the source.
+
+2. The JSON Schemas, the OpenAPI document, the test kit, the SDK and the
+   starters are licensed under Apache-2.0, the Apache License, Version 2.0.
+   Full text: LICENSES/Apache-2.0.txt
+
+REUSE.toml says for every file which of the two it is.
+
+The licences do not cover the name AnyDart or its logo. README.md says how you
+may use the name.

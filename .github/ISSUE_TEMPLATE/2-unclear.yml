@@ -1,0 +1,40 @@
+name: The specification is unclear or wrong
+description: A gap, a contradiction, or a question the text does not answer
+labels: ["question", "needs answer"]
+body:
+  - type: dropdown
+    id: spec
+    attributes:
+      label: Which specification?
+      options:
+        - Scorer Protocol
+        - Match API
+        - Both, or something between them
+    validations:
+      required: true
+  - type: input
+    id: section
+    attributes:
+      label: Which section?
+      placeholder: "for example: 7.2"
+    validations:
+      required: true
+  - type: textarea
+    id: building
+    attributes:
+      label: What are you building?
+      description: One sentence is enough.
+    validations:
+      required: true
+  - type: textarea
+    id: says
+    attributes:
+      label: What does the text say, as you read it?
+    validations:
+      required: true
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you need from it?
+    validations:
+      required: true

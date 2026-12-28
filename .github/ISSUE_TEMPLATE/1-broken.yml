@@ -1,0 +1,54 @@
+name: Something is broken
+description: A fault in the test kit, the SDK or one of the starters
+labels: ["needs answer"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Remove tokens and private addresses from logs. A security problem does not belong here: see SECURITY.md.
+  - type: dropdown
+    id: part
+    attributes:
+      label: Which part?
+      options:
+        - Test kit
+        - JavaScript SDK
+        - Scorer starter in JavaScript
+        - Scorer starter in Python
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version, or the date of the download
+      placeholder: "for example: test kit 0.4.0, or the date in the name of the zip"
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Your system, and the version of Node.js or Python
+      placeholder: "for example: Windows 11, Node.js 24"
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: The command you ran, or the code
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: saw
+    attributes:
+      label: What did you see?
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true

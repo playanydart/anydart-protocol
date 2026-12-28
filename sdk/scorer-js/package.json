@@ -1,0 +1,23 @@
+{
+  "name": "anydart-scorer-js",
+  "version": "0.1.0",
+  "description": "A starter for people who build a scorer: the scorer side of the AnyDart Scorer Protocol",
+  "type": "module",
+  "private": true,
+  "license": "Apache-2.0",
+  "main": "./scorer.mjs",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/playanydart/anydart-protocol.git",
+    "directory": "sdk/scorer-js"
+  },
+  "bugs": {
+    "url": "https://github.com/playanydart/anydart-protocol/issues"
+  }
+}

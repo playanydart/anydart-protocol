@@ -1,0 +1,28 @@
+{
+  "name": "anydart-conform",
+  "version": "0.4.0",
+  "description": "The AnyDart Protocol test kit: checks scorers and hosts against the spec and writes a report",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "anydart-conform": "anydart-conform.mjs"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/playanydart/anydart-protocol.git",
+    "directory": "conformance"
+  },
+  "bugs": {
+    "url": "https://github.com/playanydart/anydart-protocol/issues"
+  },
+  "homepage": "https://github.com/playanydart/anydart-protocol/tree/main/conformance"
+}

@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: List a product
+    url: https://anydart.com/compatible#how
+    about: Not in an issue, please. The page says what to send to hello@anydart.com.
+  - name: A security problem, or something confidential
+    url: https://github.com/playanydart/anydart-protocol/blob/main/SECURITY.md
+    about: Issues are public. Write to hello@anydart.com.
+  - name: What works today
+    url: https://anydart.com/progress
+    about: Where each part of the standard stands.
