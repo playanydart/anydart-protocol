@@ -13,7 +13,7 @@ a new address (`/api/v1`).
 | **AnyDart Scorer Protocol** v0.5 | A draft, ready to use. The test kit checks scorers and apps |
 | **AnyDart Match API** v0.2 | A draft, ready to build on. The test kit checks apps, against its own stand-in hub. X01 and Cricket matches are specified. The kit plays X01; Cricket is not in it yet |
 | Hubs | None is open to the public yet, and there is no test for hubs yet |
-| **Hub API** v0.1 | A draft for comment. Nobody runs it yet, there is no test for it, and anything in it may change. Section 13 holds our questions to makers |
+| **Hub API** v0.2 | A draft for comment. Nobody runs it yet, there is no test for it, and anything in it may change. Section 13 holds our questions to makers |
 
 No product has been reviewed for the Compatible listing yet.
 
@@ -48,7 +48,8 @@ field with what is required, and the test kit checks exactly those rules.
 - **You run a hub, or want to**: serve the **AnyDart Match API**. Anyone may. The kit has a small mock hub to read
   (`conformance/lib/match-client/mock-hub.mjs`), but no test for hubs yet.
 - **Your players have accounts with you**, and you want them to play people from other services: read the draft of the
-  **Hub API** and tell us what does not fit. You would not have to run matches yourself.
+  **Hub API** and tell us what does not fit. You would not have to run matches yourself. Section 1.3 shows three ways to connect
+  an app; two of them need no server.
 
 ## What is here
 

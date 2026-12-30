@@ -1,7 +1,10 @@
-# Hub API v0.1
+# Hub API v0.2
 
-**Status: draft for comment, 30 December 2026.** Nobody runs this yet, no product supports it, and there is no test for it.
-Anything here may change. If you run a darts service, section 13 lists the questions where your answer helps most.
+**Status: draft for comment, 31 December 2026.** Nobody runs this yet, no product supports it, and there is no test for it.
+Anything here may change. If you run a darts service or make an app, section 13 lists the questions where your answer helps most.
+
+New in v0.2: three ways to connect an app (1.3), accounts for players of other makers' apps (4.4), and a service that signs for
+another maker's players (5.1). Passes and messages have the same form as in v0.1. Section 16 lists every change.
 
 ## 1. What it is for
 
@@ -38,6 +41,33 @@ Its players can then play on any match hub that accepts it. A maker can start th
 - The **name** of a service is its host name in lower case and ASCII form (`xn--...`), with the port only if it is not
   443: `example.org`. A service needs the whole host for itself. A visitor is shown as `ada@example.org`.
 - MUST, SHOULD and MAY are used as in RFC 2119.
+
+### 1.3 Three ways to connect an app
+
+| | The player's account is | The app's maker builds |
+|---|---|---|
+| **A. Your own accounts** | With you, the app's maker | An app that plays with the Match API, and a server that is a player service. A platform you have an agreement with can be the player service for you (section 5.1). You then still need a server that signs your players in |
+| **B. An account at another service** | At **one** service that opens accounts to players of other makers' apps (section 4.4) | An app that signs the player in there, asks for passes, and plays with the Match API. No server |
+| **C. An account on each match hub** | On every hub the player plays on | An app that signs in to each hub and plays with the Match API. No server, and nothing from this document |
+
+- **A and B look the same to a match hub.** It gets a pass and checks it (section 5.3).
+- An app can offer more than one way.
+- On the service where players have their account they need no pass. If it is also a match hub, the app signs in there and plays, as
+  in C.
+- **In B the players depend on the service with the account.** If it closes or shuts a player out, that player's visits end. An account
+  cannot be moved to another service yet (section 14).
+- In B the result goes to the service with the account, not to the app's maker. The app can read it from the match, with its visitor
+  token.
+
+**The darts take the short way.** In all three ways the darts go to the match hub from the app, or from the server of the app's maker,
+and never through another service. Two services never pass a running match to each other: between them there are only the messages of
+section 7. So one server keeps score, and a player service that is down does not stop a match, unless the darts go
+through its server (section 9).
+
+**If your app has a server,** we suggest two steps: the server gets the pass, and the app then plays directly with the visitor token. The
+secrets stay on the server, and the darts make no detour. The server may also play for the app and translate between calls of its
+own and the Match API. To the match hub it is then the app. But if that server goes down during a match, your player cannot go on, and
+the opponent may claim the win.
 
 ## 2. Principles
 
@@ -82,7 +112,7 @@ Every service answers `GET /.well-known/anydart-hub` with JSON, without a sign-i
 
 ```json
 {
-  "hub_api": ["0.1"],
+  "hub_api": ["0.2"],
   "issuer": "https://example.org",
   "roles": ["players"],
   "name": "Example Darts",
@@ -104,11 +134,15 @@ Every service answers `GET /.well-known/anydart-hub` with JSON, without a sign-i
 | `pass_endpoint` | players | Where an app of another maker asks for a pass (section 5.1). Left out if there is no such call |
 | `match_api` | matches | Base address of the Match API: `https://example.com/api/v0` |
 | `token_endpoint` | matches | Where a pass is exchanged for a token (section 5.2) |
+| `accounts` | players | Only if the service opens accounts to players of other makers' apps (section 4.4): `{ "sign_up": "open", "page": "https://example.org/join" }` |
 | `visits` | matches | `{ "open": true, "lobby": false }`: whether visitors are accepted now, and whether they may see and join open games (section 6.2) |
 
 All these addresses, except `contact`, MUST have the same origin as `issuer`: `https`, same host, same port. In a match hub, `issuer`
 and `token_endpoint` MUST equal those in `/.well-known/oauth-authorization-server` (RFC 8414), and `grant_types_supported` there
 MUST contain `urn:ietf:params:oauth:grant-type:jwt-bearer`. A reader ignores members it does not know.
+
+A match hub MUST let web apps read its description from another origin, with `Access-Control-Allow-Origin: *`. Otherwise a web app
+without a server cannot find the token address.
 
 ### 4.2 Keys
 
@@ -126,6 +160,8 @@ MUST contain `urn:ietf:params:oauth:grant-type:jwt-bearer`. A reader ignores mem
   no longer finds the key, nothing signed with it counts, whatever its date.
 - An operator SHOULD have one action that forgets the keys of another service and ends every login made with its passes.
 - **A host name that changes hands is a new service.** Its old visitor accounts are closed and not handed over.
+- **A service that changes its host name is a new service too.** So use a name that belongs to you and that you mean to keep. A free
+  address of a hosting company is fine for tests and not for real players.
 
 ### 4.3 Reading files from another service
 
@@ -136,35 +172,122 @@ A service fetches addresses that a stranger can influence. Therefore the reader:
 - refuses private, local and link-local addresses, checked on the address it really connects to;
 - reads at most 64 KiB and waits at most 5 seconds.
 
+The server of an app's maker does the same when it reads the description of a service that a player entered (4.4) or of a match hub
+named in a link, and for every address it takes from there. Only the first point does not apply to it.
+
+### 4.4 Accounts for players of other makers' apps
+
+A player service MAY open its accounts to players who use an app of another maker (way B in section 1.3). It says so with
+`accounts` in its description. Without that member, it does not.
+
+| Member of `accounts` | Meaning |
+|---|---|
+| `sign_up` | `open`: anybody can make an account. `invite`: only with an invitation. `closed`: no new accounts now; players who have one can still use it. A reader treats a value it does not know as `closed` |
+| `page` | The page where a person makes an account, with the same origin as `issuer` |
+
+A service with `accounts` MUST:
+
+1. Name a `pass_endpoint` and answer there as section 5.1 says.
+2. Serve `/.well-known/oauth-authorization-server` (RFC 8414) with the same `issuer`, and in it at least `authorization_endpoint`,
+   `token_endpoint`, `revocation_endpoint`, `response_types_supported` with `code`, `grant_types_supported` with `authorization_code`,
+   `code_challenge_methods_supported` with `S256`, `token_endpoint_auth_methods_supported` with `none` (an app has no secret), and
+   `scopes_supported` with `visit:create`. All these addresses have the same origin as `issuer`.
+3. Let any app sign a player in without registering first, as the [Match API](match-protocol-v0.md) describes under "Authorization code
+   with PKCE". Offer `POST /oauth/revoke` too, as described there under "Tokens". An app calls it when the player signs out, because
+   the token lives 12 months. The rest of the Match API is not needed for this.
+4. Say on the consent page, in plain words, what `visit:create` allows: *"This app can play for you on every match hub you have agreed
+   to, and on those you agree to later."* The name an app gives itself is shown as not verified.
+5. Show the player the apps they let in, and let them take each one back. From then on that app gets no pass. Visitor tokens it already
+   has end by themselves after 12 hours, or when a match that is still running then is over (6.4). To end them at once, the player takes
+   back the yes for that match hub. The page says first what else this does: it signs the player out of that hub in every app, and the
+   hub removes the player's name from old matches (`left`, 7.4).
+6. Answer for these players as its own: their age (5.1), reports about them (7.5), and the deletion of their account (7.4). An app's word for
+   any of this does not count.
+7. Let web apps use its description, its OAuth metadata, `token_endpoint`, `revocation_endpoint`, `pass_endpoint` and, if there is one,
+   `device_authorization_endpoint` from another origin, by the rules of the [Match API](match-protocol-v0.md) under "Cross-origin use".
+
+For an app on a device without a browser, a service SHOULD offer the device flow of the Match API too, with
+`device_authorization_endpoint` in its OAuth metadata and `urn:ietf:params:oauth:grant-type:device_code` in `grant_types_supported`. This
+device token may carry `visit:create` (section 11). Point 4 also holds for the page where the player approves the device.
+
+An app that uses way B SHOULD let its players choose the service, and enter the address of one the app does not know. Such an address
+can belong to anybody. So the app MUST:
+
+- check that `issuer` in the description and in the OAuth metadata is the address it asked, and that all addresses it uses from them have
+  the same origin;
+- open the sign-in page in the browser and not inside the app, and never ask for the player's password or code itself;
+- stop if `iss` in the answer to the sign-in is missing or is not this `issuer`. Otherwise a dishonest service can send the player to the
+  page of an honest one and get the login;
+- in the device flow, where no `iss` comes back, show `verification_uri` and `verification_uri_complete`, also as a QR code, only if
+  they have this origin, for the same reason;
+- open or show `details.url` of `consent_needed` (5.1) only if it has this origin;
+- send the code and the token to this origin only.
+
+If the app finds no `accounts` in the description, it says that this service does not take players of other apps.
+
 ## 5. Passes
 
 ### 5.1 Before a player service signs one
 
-A player service MUST sign a pass only if all of these are true:
+A player service MUST sign a pass only if all of these are true. The only exception is for another maker's players, below.
 
 1. The player is signed in with it now, is not suspended, and has switched on play with other services. The switch is off
-   at first.
-2. The player has said, to the service itself, that they are **18 or older**. Version 0.1 is for adults only. A service that
-   never asked does not sign.
+   at first. A token with the scope `visit:create` that is still good counts as signed in.
+2. The player has said, to the service itself, that they are **18 or older**. This version is for adults only. A service that
+   never asked does not sign. It is enough to ask once, when the player switches this on: a service does not have to ask all its
+   players, and it does not need a birth date.
 3. The player agreed to **this** match hub, once, on a page of the player service and not only in the app. The page says
    what goes there: *"You are about to play on example.com. It will get your player name, that you are an adult, your internet
-   address and your darts of this match. If your opponent has an account at another service, that service gets your player name
-   and the result too."* The player can see each such yes later and take it back.
+   address and your darts of this match. If your opponent comes from another service, that service gets your
+   player name and the result too, and may pass them on to the maker of your opponent's app."* The player can see each such yes later and take it back.
 4. The player service accepts that match hub, and the address asked for equals the `issuer` in the hub's description.
 
-How an app asks for a pass is private if app and player service come from the same maker. If they do not, the call is:
+**Signing for another maker's players.** A service MAY sign for players whose accounts are with an app's maker, if the two have an
+agreement. A platform for several apps can do this, so that each maker needs no service of its own. Then:
+
+- To a match hub these are the players of the service. The service answers for them as if they had their account with it, and the match
+  hub deals only with the service.
+- `sub` and `handle` belong to one player of one maker and are unique in the whole service. Two makers can each have an `ada`; the service
+  gives one of them another handle.
+- **The exception to steps 1 to 3:** the maker signs the player in, and may ask the questions on a page of its own server, not only in
+  the app. The page has the same text and adds who signs: *"example.org signs for you. It gets your player name and your results, and
+  other players see you as ada@example.org."*
+- **For each pass** the maker's server, signed in with a secret of its own, names the player and the match hub. It says that this player
+  is signed in there now, is 18 or older, has switched on play with other services and has agreed to this match hub. Without that the
+  service does not sign. A secret inside an app is not enough.
+- The service MUST accept a maker's word only for that maker's own players. It still checks itself that it has not suspended the
+  player, and step 4.
+- The maker tells the service at once when a player leaves, is shut out, may play again after that, or takes back a yes, and the
+  service sends it on (7.4).
+- The service may pass a result on to the maker of that player, and to no other maker. The maker does not change it and shows where the
+  match was played (7.3). The service then also passes on every correction, and every `player_ended` about an opponent, at once. The
+  maker hides the name at once and erases it within 7 days (7.4). The service answers for this too.
+
+How an app asks for a pass is private if the app's maker runs the player service or has such an agreement with it. In every other case
+the call is:
 
 ```
 POST <pass_endpoint>
 Authorization: Bearer <the player's token for this service>
+Content-Type: application/json
+
 { "hub": "https://example.com" }
 
 200 { "pass": "<the signed pass>", "expires_in": 300 }
 403 { "error": { "code": "consent_needed", "message": "...", "details": { "url": "https://example.org/visits/allow?hub=example.com" } } }
 ```
 
-It needs a scope of its own, `visit:create`, which the player sees on the consent page. `details.url` is the page of step 3;
-the app opens it in a browser. Any other refusal is `403` with the code `visit_refused`.
+It needs a scope of its own, `visit:create`, which the player sees on the consent page.
+
+- **`consent_needed`** is the answer whenever the player can still put it right: the switch of step 1 is off, the question of step 2 was
+  never answered, or the yes of step 3 is missing. `details.url` is one page that asks for everything that is missing. The app opens it
+  in a browser, or shows it as a QR code on a device without one. That browser may be signed in to another account, so the page shows
+  whose yes it asks for and lets the person change the account first.
+- When the player comes back, the app asks for the pass again. After a QR code nobody comes back: the app asks again every 5 seconds,
+  for at most 15 minutes.
+- A token that is wrong, has ended or was taken back is `401`: the app signs the player in again. A good token without `visit:create` is
+  `403` with the code `insufficient_scope`, as in the Match API: the app signs the player in again and asks for this scope.
+- Any other refusal is `403` with the code `visit_refused`.
 
 ### 5.2 The pass
 
@@ -195,7 +318,7 @@ A pass is a JWT (RFC 7519), used as the assertion of the JWT bearer grant (RFC 7
 | `sub` | The player's id **towards this match hub**: lasting, 1 to 64 characters of `[A-Za-z0-9_-]`, different for every match hub, and never given to another player. After `left` the same player keeps it. This stops two hubs from linking a player by the id; the handle still can |
 | `iat`, `exp` | Seconds since 1970. `exp` is at most 300 after `iat` |
 | `jti` | New and random for each pass: 16 to 64 characters of `[A-Za-z0-9_-]`, with at least 64 random bits |
-| `client_id` | The app. A label only; it proves nothing |
+| `client_id` | The app, in way B the `client_id` it signed in with. A label only; it proves nothing |
 | `handle` | 1 to 64 letters, digits or `_`, without a host name |
 | `display_name` | 1 to 64 characters. Not trusted: see 5.3 step 7 |
 | `age_over` | A whole number, 18 or more. The player's own statement, unless the service has checked it. Never a birth date |
@@ -264,7 +387,7 @@ The steps of the check may be logged for the operator. A pass or a token MUST NO
 
 ### 6.2 What a visitor may do
 
-| | Version 0.1 |
+| | This version |
 |---|---|
 | Open, accept and decline a challenge by link or code | yes |
 | Play, correct a dart, resign, claim, offer a rematch | yes |
@@ -296,8 +419,8 @@ game appears there only if its creator plays visitors (6.3).
 ### 6.3 The other player agrees too
 
 A player of the match hub meets visitors only if they have told the hub that they are **18 or older** and have switched on "Play
-visitors from other services". The switch is off at first. Its text says: *"Your player name and the result of each match with
-a visitor go to the service where the visitor has an account."* When they create a challenge or an open game, the app shows
+visitors from other services". The switch is off at first. Its text says: *"Your player name and the result of each match
+with a visitor go to the service the visitor comes from, which may pass them on to the maker of the visitor's app."* When they create a challenge or an open game, the app shows
 whether visitors can accept it.
 
 If the switch is off, the player's codes, links and handle give a visitor the same `404` as one that does not exist. The hub checks this
@@ -423,7 +546,8 @@ back later, the hub makes a new id for each receiver, so that old results keep "
   match hub of every pass it signed for at least 90 days.
 - `sets` and `legs` in a seat are what that player won in the whole match.
 - `match.home` is the name of the sender. `rules` and `result` are the objects of the Match API. `trust` is `auto` (a scorer saw
-  the darts) or `manual` (typed).
+  the darts) or `manual` (typed). It does not say whether the opponent could watch the board by camera. In this version nobody can in
+  a match with a visitor (6.2). Before that is opened, the result gets a member for it.
 - `player` of the opponent is an id the match hub made **for this receiver**. It uses the same id in a later `player_ended`.
 - `log_sha256` is the SHA-256, in lower-case hex, of the bytes of `GET match/{id}/log` without `since`, as the visitor gets them:
   from the line with `seq` 1 to the line of `match_finished`, each line with its closing `\n`, without transfer coding or
@@ -436,7 +560,7 @@ back later, the hub makes a new id for each receiver, so that old results keep "
   ignores a message in which no seat has the receiver as `service` and the `sub` of that pass as `player`.
 
 The receiver decides what a result means at home: show it, count it, or ignore it. It MUST NOT change it, and it MUST show where
-the match was played. **It does not count for a ranking in version 0.1**, because one service cannot prove the honesty of
+the match was played. **It does not count for a ranking in this version**, because one service cannot prove the honesty of
 another.
 
 ### 7.4 A player leaves
@@ -481,12 +605,14 @@ before the report is sent.
 |---|---|---|
 | An id made for that hub, handle, display name, "18 or older", darts and result of the matches there. The hub also sees the internet address | The opponent's handle and an id made for this receiver, and the result | Email, real name, birth date, payment, other matches, friends, who blocked whom |
 
+- **If a service signs for another maker's players (5.1),** that maker may get the results of its own players too, with the opponent's
+  handle. It erases the name when the service has to.
 - **Remember where a player was sent.** A service keeps a list of every service that got a player's data, as a visitor **or as
   the opponent in a result**. When the account ends it tells all of them.
 - **Blocks** stay when a visitor leaves, as a checksum of `iss` and `sub`, so that leaving and coming back does not remove
   them. Nobody is told about a block, also not the other service.
 - **Your own law applies to you.** Two operators that share player data each have duties of their own. This document is not
-  legal advice, and following it does not make a service lawful. Version 0.1 is for adults only partly to keep those duties
+  legal advice, and following it does not make a service lawful. This version is for adults only partly to keep those duties
   small. Before real visitors play, both operators need a privacy notice that names the exchange, and an agreement between
   them. Common terms that every listed service accepts once are planned and not written yet.
 
@@ -494,7 +620,7 @@ before the report is sent.
 
 | Goes down during a match | What happens |
 |---|---|
-| The player service | Nothing. The result waits and is sent later |
+| The player service | Nothing, if the darts do not go through its server (1.3). The result waits and is sent later. Nobody gets a new pass from it until it is back |
 | The match hub, for a short time | The match goes on from its log, as the Match API describes |
 | The match hub, for good | There is no result. The player service MUST NOT invent one |
 | The public list | Nothing. Services accepted before stay accepted |
@@ -510,7 +636,8 @@ services. **It is empty today, and the file does not exist yet.**
 
 - **By default a service will accept the services on the list,** once there is one. Its operator can add others, and can refuse any that are on it.
   The operator's own choice always wins. Not being on the list forbids nothing.
-- **An entry holds** the name, operator, contact, roles, versions, date and result of the last test, and the status. No player
+- **An entry holds** the name, operator, contact, roles, versions, date and result of the last test, the status, and whether the service
+  opens accounts to players of other makers' apps. No player
   numbers and no ranking; the order is A to Z.
 - **To get on it:** pass the test (which has to be written first), name a contact for abuse and security, and accept the
   common terms. The steps are the same for everybody, and there is no fee.
@@ -539,9 +666,12 @@ The Match API v0.2 was written with one hub in mind. These changes are planned f
 | `abort` is refused in a timed match | Allowed before the first dart if a visitor plays |
 | There is no error code for a visitor token that is too old for a new match | `new_pass_needed` (`403`) |
 | There is no error code for a player who does not take visitors | `visitors_off` (`403`) |
+| There is no scope for passes, and a device token may carry only the device scopes | `visit:create`, also on a device token, for a service that opens its accounts (4.4) |
+| It is not said which `Content-Type` a call without a body needs | None; the hub accepts the call with or without one |
 | The address of a match link is not described | `https://<hub>/c/<code>`, readable without an account |
 
-A service that only has the role `players` is not touched by any of them.
+A service that only has the role `players` is touched by one of them at most: the scope `visit:create`, and only if it opens its
+accounts (4.4).
 
 ## 12. Checklist
 
@@ -552,6 +682,18 @@ A service that only has the role `players` is not touched by any of them.
 3. Sign passes (5.2).
 4. Take messages in the inbox and check them (7.1, 7.2).
 5. Tell the others when a player leaves (7.4).
+6. Only if you open accounts to players of other makers' apps: the entry `accounts`, the sign-in, the call for a pass and the list of
+   apps (4.4, 5.1).
+7. Only if you sign for another maker's players: the agreement and the rules of 5.1.
+
+**An app without a service of its own (way B)**
+
+1. Let the player choose a service. Read its description, and check that `accounts` and `pass_endpoint` are there (4.4).
+2. Sign the player in there, with the scope `visit:create`, and make the checks at the end of 4.4.
+3. For a link to another host, ask for a pass. If the answer is `consent_needed`, open the page (5.1).
+4. Read the description of the match hub (4.1). Send the pass to its `token_endpoint`, once, and play with the calls of the Match API at
+   its `match_api` (5.2, 5.3).
+5. For a link to the player's own service, ask for no pass. Sign in with the scopes of the Match API and play.
 
 **A match hub**, besides the Match API
 
@@ -589,14 +731,15 @@ It must be accepted once by a hub with the issuer `https://example.com`, and ref
 
 ## 13. Questions for you
 
-1. **Do your players have accounts with you, on a server of yours?** If they exist only inside an app, a pass cannot be signed
-   safely. What would you need?
+1. **Which of the three ways (1.3) would you take?** If your players exist only inside an app, a pass cannot be signed safely there.
+   Would way B work for you? If you have a server but do not want to run a player service, would a platform that signs for you (5.1) help?
 2. **Can you host a file at `/.well-known/` on your own host name?** If not, what can you host?
-3. **Who should talk to the match hub:** the app itself, or your server? Both work here. Does one of them not work for you?
+3. **Who should talk to the match hub?** We suggest that your server gets the pass and your app plays. Does that not work for you?
 4. **Is the list of open games (6.2) what you need most,** or are links between friends enough?
 5. **Is one question per match hub (5.1, 6.3) too much** for your players?
 6. **What have you learned from matches between apps** that this text gets wrong?
 7. Which games besides X01 and Cricket do you need first?
+8. **Would you open accounts to players of other makers' apps (4.4)?** What would keep you from it?
 
 Write to hello@anydart.com, or open an issue in the public repository. Issues are public. Please send nothing confidential.
 
@@ -604,9 +747,29 @@ Write to hello@anydart.com, or open an issue in the public repository. Issues ar
 
 Rated matches and shared rankings between services. Leagues and tournaments across services. Players under 18. Friends, typed
 chat and camera pictures between services. Two waiting queues that work as one. Matches on the same local network without a
-public address. Moving a service to a new host name.
+public address. Moving a service to a new host name. Moving an account to another service, for example when an app's maker opens
+one of its own. Passing a running match on between two services.
 
 ## 15. Licence
 
 This text is published under CC-BY-4.0, like the other two specifications. The licence does not cover the name
 AnyDart or its logo.
+
+## 16. Changed since v0.1
+
+v0.1 came out on 30 December 2026. Passes and messages have the same form in both versions, and the receiver checks them in the same way.
+So a service does not refuse another one because it speaks the other version. What changed is when a service may sign: v0.1 did not let
+another maker ask the questions of section 5.1. `accounts` is new in the description, and a reader of v0.1 ignores it.
+
+- Section 1.3 is new: three ways to connect an app, and which way the darts take.
+- Section 4.4 is new: how a service opens accounts to players of other makers' apps. In v0.1 nothing said which service does.
+- Section 5.1: a service may sign for another maker's players. A good token with `visit:create` counts as signed in. Also new: when the
+  age question is asked, when the answer is `consent_needed` and what an app does then, also on a device without a browser, and what it
+  does with a token that is old or lacks the scope.
+- Section 5.2: which `client_id` a pass has in way B.
+- Section 4.1: web apps can read the description of a match hub. Section 4.3 also binds the server of an app's maker.
+- Section 4.2: a new host name makes a new service.
+- Sections 5.1, 6.3 and 8: both players read that a result may go on to the maker of an app.
+- Section 7.3: what `trust` does not say.
+- Section 11: a call without a body, and the scope `visit:create`.
+- Sections 9, 10, 12, 13 and 14 follow from these.

@@ -1,5 +1,12 @@
 # Changelog
 
+## 31 December 2026
+
+- **Hub API v0.2, a draft for comment** (`spec/hub-api-v0.md`): three ways to connect an app, two of them without a server; how a
+  service opens accounts to players of other makers' apps; and a service that signs for another maker's players. Passes and
+  messages are as in v0.1. Section 16 lists every change. Still nobody runs it, and there is no test for it.
+- The Scorer Protocol, the Match API, the test kit and the SDK are unchanged.
+
 ## 30 December 2026
 
 - **Hub API v0.1, a draft for comment** (`spec/hub-api-v0.md`): a player with an account at one service plays on a hub run by
