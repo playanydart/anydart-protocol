@@ -1,7 +1,7 @@
 # The AnyDart Protocol
 
 An open standard for darts, so that a scorer (a camera system, an electronic board, a phone app), a game app and a
-hub (a server that runs online matches) can work together, whoever made them. Here are the specification, its JSON
+hub (a server that runs online matches) can work together, whoever made them. Here are the specifications, their JSON
 Schemas and OpenAPI document, the test kit, a JavaScript SDK and two starters for scorer builders.
 
 **Status: v0, a draft.** The Scorer Protocol only gets additions within wire version 2. The Match API may still change until
@@ -13,16 +13,17 @@ a new address (`/api/v1`).
 | **AnyDart Scorer Protocol** v0.5 | A draft, ready to use. The test kit checks scorers and apps |
 | **AnyDart Match API** v0.2 | A draft, ready to build on. The test kit checks apps, against its own stand-in hub. X01 and Cricket matches are specified. The kit plays X01; Cricket is not in it yet |
 | Hubs | None is open to the public yet, and there is no test for hubs yet |
-| Hub API (from hub to hub) | In design. Two hubs cannot share a match yet; an app can sign in to any hub by its address |
+| **Hub API** v0.1 | A draft for comment. Nobody runs it yet, there is no test for it, and anything in it may change. Section 13 holds our questions to makers |
 
 No product has been reviewed for the Compatible listing yet.
 
-## The two parts
+## The three parts
 
 | Part | Between | Spec | Machine-readable |
 |---|---|---|---|
 | **AnyDart Scorer Protocol** | A scorer and a host (a game app or platform), over WebSocket | [`spec/scorer-protocol-v0.md`](spec/scorer-protocol-v0.md) | [`spec/schema/anydart-scorer-v2.schema.json`](spec/schema/anydart-scorer-v2.schema.json) |
 | **AnyDart Match API** | A **Match App** and an online hub, over HTTPS with NDJSON streams | [`spec/match-protocol-v0.md`](spec/match-protocol-v0.md) | [`spec/schema/anydart-match-v0.schema.json`](spec/schema/anydart-match-v0.schema.json), [`spec/openapi/anydart-match-v0.json`](spec/openapi/anydart-match-v0.json) |
+| **Hub API** | Two services: the one that has the player's account, and the hub that runs the match | [`spec/hub-api-v0.md`](spec/hub-api-v0.md) | None yet |
 
 The scorer reports physical facts (a dart landed at this point, the darts were pulled); the host applies every
 rule. A scorer needs no idea of turns, players or games. Section 18 of the scorer spec lists every message and
@@ -46,12 +47,14 @@ field with what is required, and the test kit checks exactly those rules.
   accepts a scorer's own connection yet.
 - **You run a hub, or want to**: serve the **AnyDart Match API**. Anyone may. The kit has a small mock hub to read
   (`conformance/lib/match-client/mock-hub.mjs`), but no test for hubs yet.
+- **Your players have accounts with you**, and you want them to play people from other services: read the draft of the
+  **Hub API** and tell us what does not fit. You would not have to run matches yourself.
 
 ## What is here
 
 | Path | What |
 |---|---|
-| [`spec/`](spec/) | The two specs, the vendor namespace registry ([`spec/vendors.md`](spec/vendors.md)), the JSON Schemas and the OpenAPI document |
+| [`spec/`](spec/) | The three specs, the vendor namespace registry ([`spec/vendors.md`](spec/vendors.md)), the JSON Schemas and the OpenAPI document |
 | [`conformance/`](conformance/README.md) | The test kit: checks a scorer or a host against the scorer spec and writes a report; also the Match API as data and the generators of the schemas and tables |
 | [`sdk/js/`](sdk/js/README.md) | The JavaScript client of the Match API: every call, streams with reconnect and resume, and `matchReducer` |
 | [`sdk/scorer-js/`](sdk/scorer-js/README.md) | A starter for scorer builders: the scorer side of the protocol in JavaScript, with an example |

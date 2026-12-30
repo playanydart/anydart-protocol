@@ -1,5 +1,13 @@
 # Changelog
 
+## 30 December 2026
+
+- **Hub API v0.1, a draft for comment** (`spec/hub-api-v0.md`): a player with an account at one service plays on a hub run by
+  somebody else, without a second account, and the result goes back. Nobody runs it yet, there is no test for it, and
+  anything in it may change. Section 13 holds the questions where an answer helps most.
+- The Scorer Protocol, the Match API, the test kit and the SDK are unchanged. Section 11 of the Hub API lists what the next
+  version of the Match API has to change for it.
+
 ## 29 December 2026
 
 Only additions; the Scorer Protocol is unchanged, and so is what the test kit asks of a scorer.

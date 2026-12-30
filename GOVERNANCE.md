@@ -1,6 +1,6 @@
 # How AnyDart is run
 
-AnyDart is three open standards: the Scorer Protocol, the Match API and the Hub API (in design).
+AnyDart is three open standards: the Scorer Protocol, the Match API and the Hub API (a draft for comment).
 
 ## Today
 
